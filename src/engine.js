@@ -747,8 +747,8 @@
         : this.isBossState && this.isBossState()
           ? 70
           : isCompact
-            ? 156
-            : 108;
+            ? 176
+            : 120;
       const playBottomY = Math.max(waterY + 120, h - deckClear);
       const boatW = Math.round(clamp(w * 0.165, 160, 235));
       const boatH = Math.round(boatW * (220 / 358));
@@ -1452,7 +1452,7 @@
       } else {
         const layout = this.getLayout();
         const boatCx = layout.boatX + layout.boatW * 0.52;
-        this.addFloater(boatCx, layout.boatY - 12, `+${earned} cr${isRecordWeight ? " ★" : ""}`, isRecordWeight ? "#ffe46b" : "#9ff75c", 1.15);
+        this.addFloater(boatCx, layout.boatY - 12, `+${earned} cr${isRecordWeight ? " BEST" : ""}`, isRecordWeight ? "#E6B84C" : "#B8F078", 1.15);
         if (this.cb.onRepeatCatch) this.cb.onRepeatCatch(summary);
         if (this.castsLeft <= 0) {
           this.clearCastObjects();
@@ -1682,15 +1682,15 @@
         ctx.fill();
       }
 
-      ctx.font = '700 13px "Pixelify Sans", "Courier New", monospace';
+      ctx.font = '18px "Jersey 10", "Courier New", monospace';
       ctx.textBaseline = "middle";
-      const safeLabelBottom = (layout.playBottomY || layout.seabedY - 12) - 8;
+      const safeLabelBottom = (layout.playBottomY || layout.seabedY - 12) - 10;
       for (const d of [5, 10, 15, 20, 25, 30]) {
         const rawY = Math.round(this.depthToY(d, layout));
         const y = Math.min(rawY, safeLabelBottom);
         const lbl = `${d}m`;
-        ctx.fillStyle = "rgba(20, 42, 54, 0.72)";
-        ctx.fillRect(8, y - 9, 36, 18);
+        ctx.fillStyle = "#142A36";
+        ctx.fillRect(8, y - 10, 38, 20);
         ctx.fillStyle = "#F2E3BC";
         ctx.fillText(lbl, 12, y + 1);
       }
@@ -1801,14 +1801,14 @@
         const rod = this.getRod();
         if (rod.maxDepth < 30) {
           const maxDY = Math.round(this.depthToY(rod.maxDepth, layout));
-          ctx.fillStyle = "rgba(242, 227, 188, 0.55)";
+          ctx.fillStyle = "rgba(242, 227, 188, 0.75)";
           ctx.fillRect(48, maxDY, 16, 2);
           ctx.fillStyle = "#2A1A14";
-          ctx.fillRect(66, maxDY - 9, 64, 18);
-          ctx.font = '700 12px "Pixelify Sans", "Courier New", monospace';
+          ctx.fillRect(66, maxDY - 10, 66, 20);
+          ctx.font = '16px "Jersey 10", "Courier New", monospace';
           ctx.fillStyle = "#F2E3BC";
           ctx.textBaseline = "middle";
-          ctx.fillText(`Max ${rod.maxDepth}m`, 70, maxDY + 1);
+          ctx.fillText(`Max ${rod.maxDepth}m`, 71, maxDY + 1);
           ctx.textBaseline = "alphabetic";
         }
 
@@ -1853,8 +1853,8 @@
         ctx.ellipse(tx, ry, ringW, 8, 0, 0, Math.PI * 2);
         ctx.stroke();
 
-        ctx.font = '700 11px "Fredoka", "Nunito", sans-serif';
-        ctx.fillStyle = "#fff2a6";
+        ctx.font = '16px "Jersey 10", "Courier New", monospace';
+        ctx.fillStyle = "#F2E3BC";
         ctx.textAlign = "center";
         ctx.fillText("TARGET", tx, ry - 14);
         ctx.textAlign = "left";
@@ -1922,9 +1922,9 @@
         }
         this.drawBobber(lx, ly, 26, lock.depthState === "ok" ? 0.92 : 0.7);
 
-        ctx.font = '700 12px "Fredoka", "Nunito", sans-serif';
-        ctx.fillStyle = lock.depthState === "ok" ? "#b7ff69" : "#fff1c2";
-        ctx.fillText(`${this.depth.toFixed(1)}m`, Math.round(lx + 14), Math.round(ly + 4));
+        ctx.font = '17px "Jersey 10", "Courier New", monospace';
+        ctx.fillStyle = lock.depthState === "ok" ? "#B8F078" : "#F2E3BC";
+        ctx.fillText(`${this.depth.toFixed(1)}m`, Math.round(lx + 14), Math.round(ly + 5));
       }
 
       ctx.fillStyle = "#5ad4f2";
@@ -2103,186 +2103,152 @@
       const ctx = this.ctx;
       const cx = layout.boatX + layout.boatW * 0.52;
       const cy = layout.boatY - 8;
-      const w = 166;
-      const h = 22;
+      const w = 172;
+      const h = 24;
       const x = Math.round(cx - w / 2);
-      const y = Math.round(cy - 26);
+      const y = Math.round(cy - 28);
 
-      ctx.fillStyle = "#175e6b";
-      this.drawRoundRect(x, y, w, h, 10);
-      ctx.fill();
+      ctx.fillStyle = "#2A1A14";
+      ctx.fillRect(x - 4, y - 4, w + 8, h + 12);
+      ctx.fillStyle = "#0E3F58";
+      ctx.fillRect(x, y, w, h);
 
       const zoneHalf = 0.085;
       const z1 = clamp(this.targetPower - zoneHalf, 0, 1);
       const z2 = clamp(this.targetPower + zoneHalf, 0, 1);
-      ctx.fillStyle = "#f2b82e";
+      ctx.fillStyle = "#E6B84C";
       ctx.fillRect(Math.round(x + z1 * w), y + 2, Math.round((z2 - z1) * w), h - 4);
-      ctx.fillStyle = "#fff5b8";
-      ctx.fillRect(Math.round(x + this.targetPower * w - 2), y + 1, 4, h - 2);
-
-      ctx.strokeStyle = "#f0f7e8";
-      ctx.lineWidth = 2.5;
-      this.drawRoundRect(x, y, w, h, 10);
-      ctx.stroke();
+      ctx.fillStyle = "#F2E3BC";
+      ctx.fillRect(Math.round(x + this.targetPower * w - 2), y, 4, h);
 
       const inSweet = Math.abs(this.chargePower - this.targetPower) <= zoneHalf;
-      ctx.fillStyle = inSweet ? "#9af75c" : "#ffffff";
       const px = Math.round(x + this.chargePower * w);
-      this.drawRoundRect(px - 4, y - 5, 8, h + 10, 4);
-      ctx.fill();
-      ctx.strokeStyle = "#1b3310";
-      ctx.lineWidth = 2;
-      ctx.stroke();
+      ctx.fillStyle = "#2A1A14";
+      ctx.fillRect(px - 6, y - 6, 12, h + 12);
+      ctx.fillStyle = inSweet ? "#7BBF6A" : "#F2E3BC";
+      ctx.fillRect(px - 4, y - 4, 8, h + 8);
 
-      ctx.font = '700 12px "Fredoka", "Nunito", sans-serif';
-      ctx.fillStyle = inSweet ? "#b7ff6b" : "#fff2a6";
+      ctx.font = '18px "Jersey 10", "Courier New", monospace';
+      ctx.fillStyle = inSweet ? "#B8F078" : "#F2E3BC";
+      ctx.strokeStyle = "#2A1A14";
+      ctx.lineWidth = 4;
       ctx.textAlign = "center";
-      ctx.fillText(inSweet ? "RELEASE!" : "CAST POWER", cx, y - 12);
+      const lbl = inSweet ? "RELEASE!" : "CAST POWER";
+      ctx.strokeText(lbl, cx, y - 12);
+      ctx.fillText(lbl, cx, y - 12);
       ctx.textAlign = "left";
     }
 
     renderStrikeAlert(layout) {
       const ctx = this.ctx;
-      const x = this.bobber.x;
-      const y = layout.waterY - 48 + Math.sin(this.time * 24) * 3;
+      const x = Math.round(this.bobber.x);
+      const y = Math.round(layout.waterY - 52 + Math.sin(this.time * 24) * 3);
       const frac = clamp(this.strikeTimer / 1.6, 0, 1);
 
-      const mg = ctx.createRadialGradient(x - 6, y - 8, 2, x, y, 22);
-      mg.addColorStop(0, "#fff8be");
-      mg.addColorStop(0.45, "#f5be2c");
-      mg.addColorStop(1, "#b5740c");
-      ctx.fillStyle = mg;
-      ctx.beginPath();
-      ctx.arc(x, y, 21, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = "#f6faf0";
-      ctx.lineWidth = 3;
-      ctx.stroke();
+      ctx.fillStyle = "#2A1A14";
+      ctx.fillRect(x - 20, y - 20, 40, 44);
+      ctx.fillStyle = "#C43522";
+      ctx.fillRect(x - 16, y - 16, 32, 32);
+      ctx.fillStyle = "#D9432F";
+      ctx.fillRect(x - 16, y - 16, 32, 4);
 
-      ctx.font = '700 24px "Fredoka", "Nunito", sans-serif';
-      ctx.fillStyle = "#fffdf5";
+      ctx.font = '32px "Jersey 10", "Courier New", monospace';
+      ctx.fillStyle = "#FFFFFF";
       ctx.textAlign = "center";
-      ctx.fillText("!", x, y + 8);
+      ctx.textBaseline = "middle";
+      ctx.fillText("!", x, y + 1);
+      ctx.textBaseline = "alphabetic";
 
-      ctx.fillStyle = "#1b3312";
-      this.drawRoundRect(Math.round(x - 26), Math.round(y + 24), 52, 9, 5);
-      ctx.fill();
-      ctx.fillStyle = frac < 0.35 ? "#ff6854" : "#8cf054";
+      ctx.fillStyle = "#2A1A14";
+      ctx.fillRect(x - 28, y + 24, 56, 12);
+      ctx.fillStyle = frac < 0.35 ? "#C43522" : "#F2E3BC";
       if (frac > 0.04) {
-        this.drawRoundRect(Math.round(x - 24), Math.round(y + 26), Math.round(48 * frac), 5, 3);
-        ctx.fill();
+        ctx.fillRect(x - 24, y + 26, Math.round(48 * frac), 8);
       }
-      ctx.strokeStyle = "#eef6e6";
-      ctx.lineWidth = 1.5;
-      this.drawRoundRect(Math.round(x - 26), Math.round(y + 24), 52, 9, 5);
-      ctx.stroke();
       ctx.textAlign = "left";
     }
 
     renderFightPanel(layout) {
       const ctx = this.ctx;
       const f = this.fight;
-      const panelW = 142;
-      const panelH = clamp(layout.h - 210, 280, 395);
-      const px = layout.w - panelW - 22;
-      const py = Math.round((layout.h - panelH) * 0.45);
+      const panelW = 152;
+      const panelH = clamp(layout.h - 210, 280, 392);
+      const px = layout.w - panelW - 18;
+      const py = Math.round((layout.h - panelH) * 0.44);
 
-      const bg = ctx.createLinearGradient(px, py, px, py + panelH);
-      bg.addColorStop(0, "#4b7b2d");
-      bg.addColorStop(0.16, "#31541d");
-      bg.addColorStop(1, "#223d15");
-      ctx.fillStyle = bg;
-      this.drawRoundRect(px, py, panelW, panelH, 16);
-      ctx.fill();
-      ctx.strokeStyle = f.mode === "surge" ? "#ff7763" : f.telegraph ? "#ffe066" : "#d9e7cb";
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
+      ctx.fillStyle = "#2A1A14";
+      ctx.fillRect(px - 4, py - 4, panelW + 8, panelH + 12);
+      ctx.fillStyle = f.mode === "surge" ? "#8F2215" : "#5A3324";
+      ctx.fillRect(px, py, panelW, panelH);
+      ctx.fillStyle = f.telegraph ? "#E6B84C" : f.mode === "surge" ? "#D9432F" : "#A8603A";
+      ctx.fillRect(px, py, panelW, 4);
 
-      const trackX = px + 18;
-      const trackY = py + 34;
-      const trackW = 42;
-      const trackH = panelH - 64;
+      const trackX = px + 14;
+      const trackY = py + 36;
+      const trackW = 44;
+      const trackH = panelH - 76;
 
-      ctx.fillStyle = "rgba(18, 38, 14, 0.28)";
-      this.drawRoundRect(trackX, trackY, trackW, trackH, 9);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(217, 231, 203, 0.55)";
-      ctx.lineWidth = 2;
-      ctx.stroke();
+      ctx.fillStyle = "#2A1A14";
+      ctx.fillRect(trackX - 2, trackY - 2, trackW + 4, trackH + 4);
+      ctx.fillStyle = "#0E3F58";
+      ctx.fillRect(trackX, trackY, trackW, trackH);
 
       const barH = Math.round(f.barSize * trackH);
       const barY = Math.round(trackY + (1 - f.barPos - f.barSize) * trackH);
       const inside = f.fishPos >= f.barPos && f.fishPos <= f.barPos + f.barSize;
-      const barGrad = ctx.createLinearGradient(trackX, barY, trackX + trackW, barY);
-      if (inside) {
-        barGrad.addColorStop(0, "#b5f25c");
-        barGrad.addColorStop(1, "#4ba31f");
-      } else {
-        barGrad.addColorStop(0, "#759663");
-        barGrad.addColorStop(1, "#4b633c");
-      }
-      ctx.fillStyle = barGrad;
-      this.drawRoundRect(trackX + 4, barY, trackW - 8, barH, 6);
-      ctx.fill();
-      ctx.strokeStyle = inside ? "#f0ffe0" : "#b8cf9f";
-      ctx.lineWidth = 1.8;
-      ctx.stroke();
+      ctx.fillStyle = inside ? "#7BBF6A" : "#A8603A";
+      ctx.fillRect(trackX + 4, barY, trackW - 8, barH);
+      ctx.fillStyle = "#2A1A14";
+      ctx.fillRect(trackX + 4, barY, trackW - 8, 2);
+      ctx.fillRect(trackX + 4, barY + barH - 2, trackW - 8, 2);
 
       const fishY = Math.round(trackY + (1 - f.fishPos) * trackH);
-      this.drawFishSprite(this.hookedFish.data, trackX + trackW / 2, fishY, 30, false);
+      this.drawFishSprite(this.hookedFish.data, trackX + trackW / 2, fishY, 32, false);
 
       const progX = trackX + trackW + 14;
-      const progW = 20;
-      ctx.fillStyle = "#144852";
-      this.drawRoundRect(progX, trackY, progW, trackH, 9);
-      ctx.fill();
-      const progH = Math.max(0, Math.round((trackH - 4) * f.progress));
-      if (progH > 4) {
-        ctx.fillStyle = lerpColor([66, 200, 175], [150, 240, 88], f.progress);
-        this.drawRoundRect(progX + 2, trackY + trackH - 2 - progH, progW - 4, progH, 7);
-        ctx.fill();
+      const progW = 24;
+      ctx.fillStyle = "#2A1A14";
+      ctx.fillRect(progX - 2, trackY - 2, progW + 4, trackH + 4);
+      ctx.fillStyle = "#0E3F58";
+      ctx.fillRect(progX, trackY, progW, trackH);
+      const progH = Math.max(0, Math.round(trackH * f.progress));
+      if (progH > 2) {
+        ctx.fillStyle = "#2F7EA6";
+        ctx.fillRect(progX + 2, trackY + trackH - progH, progW - 4, progH);
+        ctx.fillStyle = "#F2E3BC";
+        ctx.fillRect(progX + 2, trackY + trackH - progH, progW - 4, 2);
       }
-      ctx.strokeStyle = "#eef7e6";
-      ctx.lineWidth = 2;
-      this.drawRoundRect(progX, trackY, progW, trackH, 9);
-      ctx.stroke();
 
-      const tensX = progX + progW + 12;
-      const tensW = 20;
-      ctx.fillStyle = "#192d11";
-      this.drawRoundRect(tensX, trackY, tensW, trackH, 9);
-      ctx.fill();
-      const tensH = Math.max(0, Math.round((trackH - 4) * f.tension));
-      if (tensH > 4) {
-        ctx.fillStyle = lerpColor([102, 224, 238], [242, 72, 54], Math.pow(f.tension, 0.85));
-        this.drawRoundRect(tensX + 2, trackY + trackH - 2 - tensH, tensW - 4, tensH, 7);
-        ctx.fill();
+      const tensX = progX + progW + 14;
+      const tensW = 24;
+      ctx.fillStyle = "#2A1A14";
+      ctx.fillRect(tensX - 2, trackY - 2, tensW + 4, trackH + 4);
+      ctx.fillStyle = "#3D2B24";
+      ctx.fillRect(tensX, trackY, tensW, trackH);
+      const tensH = Math.max(0, Math.round(trackH * f.tension));
+      if (tensH > 2) {
+        ctx.fillStyle = f.tension > 0.7 ? "#C43522" : f.tension > 0.45 ? "#E6B84C" : "#F2E3BC";
+        ctx.fillRect(tensX + 2, trackY + trackH - tensH, tensW - 4, tensH);
       }
-      ctx.strokeStyle = f.tension > 0.78 ? "#ff7763" : "#eef7e6";
-      ctx.lineWidth = 2;
-      this.drawRoundRect(tensX, trackY, tensW, trackH, 9);
-      ctx.stroke();
 
-      ctx.font = '700 10px "Fredoka", "Nunito", sans-serif';
+      ctx.font = '17px "Jersey 10", "Courier New", monospace';
       ctx.textAlign = "center";
-      ctx.fillStyle = "#e6f5d5";
-      ctx.fillText("REEL", trackX + trackW / 2, trackY - 8);
-      ctx.fillStyle = "#aef5ff";
-      ctx.fillText("CATCH", progX + progW / 2, trackY - 8);
-      ctx.fillStyle = f.tension > 0.75 ? "#ff907c" : "#ffe896";
-      ctx.fillText("TNS", tensX + tensW / 2, trackY - 8);
+      ctx.fillStyle = "#F2E3BC";
+      ctx.fillText("REEL", trackX + trackW / 2, trackY - 10);
+      ctx.fillText("CATCH", progX + progW / 2, trackY - 10);
+      ctx.fillStyle = f.tension > 0.7 ? "#FFD0C7" : "#F2E3BC";
+      ctx.fillText("TNS", tensX + tensW / 2, trackY - 10);
 
-      const pillColor = f.mode === "surge" ? "#d93d27" : f.telegraph ? "#e5a31e" : f.mode === "tired" ? "#5cb828" : "#228b9c";
-      ctx.fillStyle = pillColor;
-      this.drawRoundRect(px + 20, py + panelH - 26, panelW - 40, 18, 9);
-      ctx.fill();
-      ctx.strokeStyle = "#f2fae8";
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.font = '700 10px "Fredoka", "Nunito", sans-serif';
-      ctx.fillStyle = "#fff";
+      const pillBg = f.mode === "surge" ? "#C43522" : f.telegraph ? "#E6B84C" : f.mode === "tired" ? "#355E3B" : "#14587A";
+      const pillFg = f.telegraph ? "#2A1A14" : f.mode === "surge" ? "#FFFFFF" : "#F2E3BC";
+      ctx.fillStyle = "#2A1A14";
+      ctx.fillRect(px + 12, py + panelH - 32, panelW - 24, 24);
+      ctx.fillStyle = pillBg;
+      ctx.fillRect(px + 14, py + panelH - 30, panelW - 28, 20);
+      ctx.font = '18px "Jersey 10", "Courier New", monospace';
+      ctx.fillStyle = pillFg;
       const label = f.telegraph ? "! SURGE !" : f.mode === "surge" ? "SURGING!" : f.mode === "tired" ? "TIRED" : `DRAG ${this.drag}`;
-      ctx.fillText(label, px + panelW / 2, py + panelH - 13);
+      ctx.fillText(label, px + panelW / 2, py + panelH - 15);
       ctx.textAlign = "left";
     }
 
@@ -2305,9 +2271,9 @@
       ctx.textAlign = "center";
       for (const f of this.floaters) {
         ctx.globalAlpha = clamp(f.life / (f.maxLife * 0.6), 0, 1);
-        const size = Math.round(18 * f.scale);
-        ctx.font = `700 ${size}px "Fredoka", "Nunito", sans-serif`;
-        ctx.strokeStyle = "rgba(18, 34, 10, 0.9)";
+        const size = Math.round(24 * f.scale);
+        ctx.font = `${size}px "Jersey 10", "Courier New", monospace`;
+        ctx.strokeStyle = "#2A1A14";
         ctx.lineWidth = 4;
         ctx.strokeText(f.text, f.x, f.y);
         ctx.fillStyle = f.color;

@@ -285,7 +285,7 @@
     els.hudTop.classList.toggle("hidden", isTitle);
     els.condBar.classList.toggle("hidden", isTitle || isBoss || ["DAYEND", "GAMEOVER"].includes(snap.state));
     els.btnBossHud.classList.toggle("hidden", isTitle || isBoss || !snap.allMaxed);
-    els.btnBossHud.textContent = snap.bossDefeated ? "BOSS ★" : "BOSS!";
+    els.btnBossHud.textContent = snap.bossDefeated ? "BOSS (DONE)" : "BOSS";
 
     const showAdjust = ["SETUP", "CHARGING"].includes(snap.state);
     const showFight = snap.state === "REELING";
@@ -548,9 +548,9 @@
 
       const hue = 1 + idx * 0.08;
       cell.innerHTML = `
-        <div class="comp-title">LV.${item.level} • ${item.name.toUpperCase()}</div>
+        <div class="comp-title">LV.${item.level} · ${item.name.toUpperCase()}</div>
         <div class="comp-visual">
-          <svg style="color:${iconColor}; filter:brightness(${hue}) drop-shadow(0 2px 2px rgba(0,0,0,0.5));"><use href="#${iconId}" /></svg>
+          <svg style="color:${iconColor};"><use href="#${iconId}" /></svg>
         </div>
         <div class="comp-desc">${item.desc}</div>
         ${footer}
@@ -697,7 +697,7 @@
       cell.className = "comp-cell" + (entry ? " caught equipped" : " locked");
       const prizeVal = f.firstCatchPrize || 0;
       const prizeHtml = entry
-        ? `<span class="idx-prize-badge claimed">1ST +${prizeVal} cr ✓</span>`
+        ? `<span class="idx-prize-badge claimed">1ST +${prizeVal} cr DONE</span>`
         : `<span class="idx-prize-badge">1ST PRIZE: +${prizeVal} cr</span>`;
       cell.innerHTML = `
         <div class="comp-title">${entry ? f.name.toUpperCase() : "???"}</div>
@@ -893,20 +893,20 @@
 
     if (summary.cleared) {
       els.dayendKicker.textContent = `DAY ${summary.day} COMPLETE`;
-      els.dayendKicker.style.background = "linear-gradient(180deg, #b5ee5d, #489920)";
-      els.dayendKicker.style.color = "#fff";
-      els.dayendTitle.textContent = "QUOTA CLEARED!";
+      els.dayendKicker.style.background = "#355E3B";
+      els.dayendKicker.style.color = "#F2E3BC";
+      els.dayendTitle.textContent = "QUOTA CLEARED";
       els.btnDayendShop.classList.remove("hidden");
       els.btnDayendNext.classList.remove("hidden");
-      els.btnDayendNext.textContent = `START DAY ${summary.day + 1}`;
+      els.btnDayendNext.textContent = `Start day ${summary.day + 1}`;
       els.btnDayendRetry.classList.add("hidden");
       els.dayendNextNote.textContent = summary.carryOut > 0
-        ? `+${summary.carryOut} extra cr carries forward to Day ${summary.day + 1}'s ${summary.nextQuota} cr quota!`
-        : `Exact quota hit! Day ${summary.day + 1} quota is ${summary.nextQuota} cr.`;
+        ? `+${summary.carryOut} extra cr carries forward to Day ${summary.day + 1}'s ${summary.nextQuota} cr quota.`
+        : `Exact quota hit. Day ${summary.day + 1} quota is ${summary.nextQuota} cr.`;
     } else {
       els.dayendKicker.textContent = `DAY ${summary.day} FAILED`;
-      els.dayendKicker.style.background = "linear-gradient(180deg, #ff8d7a, #c43622)";
-      els.dayendKicker.style.color = "#fff";
+      els.dayendKicker.style.background = "#C43522";
+      els.dayendKicker.style.color = "#FFFFFF";
       els.dayendTitle.textContent = "SHORT OF QUOTA";
       els.btnDayendShop.classList.add("hidden");
       els.btnDayendNext.classList.add("hidden");
@@ -933,13 +933,15 @@
     els.overlayShop.classList.add("hidden");
     els.overlayPause.classList.add("hidden");
     if (res.victory) {
-      els.bossResKicker.textContent = res.isBestTime ? "NEW BEST TIME!" : "VICTORY";
-      els.bossResKicker.style.background = "linear-gradient(180deg, #b5ee5d, #489920)";
-      els.bossResTitle.textContent = "OCTO KRAKEN DEFEATED!";
-      els.bossResNote.textContent = `Champion Prize +${res.prize} cr added to your wallet! Best Clear: ${res.bestBossTime.toFixed(1)}s.`;
+      els.bossResKicker.textContent = res.isBestTime ? "NEW BEST TIME" : "VICTORY";
+      els.bossResKicker.style.background = "#355E3B";
+      els.bossResKicker.style.color = "#F2E3BC";
+      els.bossResTitle.textContent = "OCTO KRAKEN DEFEATED";
+      els.bossResNote.textContent = `Prize +${res.prize} cr added to your wallet. Best clear: ${res.bestBossTime.toFixed(1)}s.`;
     } else {
       els.bossResKicker.textContent = "BOAT FLOODED";
-      els.bossResKicker.style.background = "linear-gradient(180deg, #ff8d7a, #c43622)";
+      els.bossResKicker.style.background = "#C43522";
+      els.bossResKicker.style.color = "#FFFFFF";
       els.bossResTitle.textContent = "DEFEATED BY KRAKEN";
       els.bossResNote.textContent = res.bossHpLeft === res.bossMaxHp
         ? "The Octo Kraken overwhelmed your boat! Watch the splash rings and dodge with A/D."

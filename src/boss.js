@@ -764,8 +764,8 @@
           ctx.beginPath();
           ctx.ellipse(landX, layout.waterY + 4, Math.max(8, slamR * (1 - prog)), Math.max(3, 12 * (1 - prog)), 0, 0, Math.PI * 2);
           ctx.stroke();
-          ctx.font = '700 11px "Fredoka", "Nunito", sans-serif';
-          ctx.fillStyle = "#ffe5ec";
+          ctx.font = '16px "Jersey 10", "Courier New", monospace';
+          ctx.fillStyle = "#F2E3BC";
           ctx.textAlign = "center";
           ctx.fillText("SLAM!", landX, layout.waterY - 12);
           ctx.textAlign = "left";

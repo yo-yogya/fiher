@@ -534,6 +534,10 @@ input:focus-visible,
   gap: 12px;
 }
 
+.hud-right {
+  margin-left: auto;
+}
+
 .day-meter-wrap {
   display: flex;
   align-items: center;
@@ -1136,11 +1140,16 @@ input:focus-visible,
   margin-bottom: 4px;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .mini-badge {
   font-family: var(--font-px);
-  font-weight: 700;
-  font-size: 12px;
-  padding: 2px 8px;
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.4px;
+  padding: 1px 8px;
   background: var(--warn-bg);
   color: var(--ink);
   border: 2px solid var(--ink);
@@ -1761,7 +1770,8 @@ input:focus-visible,
   padding: 2px 8px;
   font-family: var(--font-px);
   font-weight: 400;
-  font-size: 16px;
+  font-size: 17px;
+  letter-spacing: 0.4px;
   border: 2px solid var(--ink);
   background: var(--warn-bg);
   color: var(--ink);
@@ -1769,7 +1779,7 @@ input:focus-visible,
 
 .idx-prize-badge.claimed {
   background: var(--ok-deep);
-  color: var(--paper);
+  color: #FFFFFF;
 }
 
 /* ===================================================
@@ -1778,8 +1788,9 @@ input:focus-visible,
 
 .boss-hud-btn {
   font-family: var(--font-px);
-  font-weight: 700;
-  font-size: 14px;
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 0.6px;
   height: 36px;
   padding: 0 12px;
   background: var(--buoy);

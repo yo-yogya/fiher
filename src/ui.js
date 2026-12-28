@@ -283,6 +283,13 @@
 
     const isBoss = ["BOSS_INTRO", "BOSS_FIGHT", "BOSS_DEATH", "BOSS_PLAYER_DROWNING", "BOSS_RESULT"].includes(snap.state);
     els.hudTop.classList.toggle("hidden", isTitle);
+    const hudLeft = els.hudTop.querySelector(".hud-left");
+    const hudCenter = els.hudTop.querySelector(".hud-center");
+    if (hudLeft) hudLeft.classList.toggle("hidden", isBoss);
+    if (hudCenter) hudCenter.classList.toggle("hidden", isBoss);
+    if (isBoss) {
+      els.overlayShop.classList.add("hidden");
+    }
     els.condBar.classList.toggle("hidden", isTitle || isBoss || ["DAYEND", "GAMEOVER"].includes(snap.state));
     els.btnBossHud.classList.toggle("hidden", isTitle || isBoss || !snap.allMaxed);
     els.btnBossHud.textContent = snap.bossDefeated ? "BOSS (DONE)" : "BOSS";
@@ -420,7 +427,7 @@
       if (snap.state === "SETUP") {
         if (snap.lock.aimState !== "ok") msg = "First cast: press A / D to aim the dashed drop into the yellow ring.";
         else if (snap.lock.depthState !== "ok") msg = "First cast: press W / S to move your bobber into the sonar box.";
-        else if (snap.lock.lureState !== "ok") msg = "First cast: press 1, 2, or 3 to match the current.";
+        else if (snap.lock.lureState !== "ok") msg = `First cast: current is ${snap.current.label} — press 1 (Slow), 2 (Drift), or 3 (Twitch).`;
         else msg = "First cast: hold SPACE (or Cast) and release inside the gold zone.";
       } else if (snap.state === "CHARGING") {
         msg = "Release SPACE when the marker crosses the gold zone.";
@@ -501,7 +508,7 @@
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       els.catchToast.classList.add("hidden");
-    }, 2400);
+    }, 3400);
   }
 
   function dismissCatch() {

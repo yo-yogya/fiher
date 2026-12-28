@@ -1358,7 +1358,7 @@
         this.castsLeft = Math.max(0, this.castsLeft - 1);
         SFX.escape();
         this.addFloater(this.bobber.x, this.getLayout().waterY - 34, "ESCAPED!", "#ff8f73", 1.2);
-        this.showBanner("Fish got away! Keep it inside the green bar.", 2.2);
+        this.showBanner("Fish got away! Keep it inside the reel bar.", 2.2);
         this.missTimer = 1.5;
         this.state = "MISSED";
         this.emitState();
@@ -1802,13 +1802,13 @@
         if (rod.maxDepth < 30) {
           const maxDY = Math.round(this.depthToY(rod.maxDepth, layout));
           ctx.fillStyle = "rgba(242, 227, 188, 0.75)";
-          ctx.fillRect(48, maxDY, 16, 2);
+          ctx.fillRect(50, maxDY, 16, 2);
           ctx.fillStyle = "#2A1A14";
-          ctx.fillRect(66, maxDY - 10, 66, 20);
+          ctx.fillRect(68, maxDY - 10, 66, 20);
           ctx.font = '16px "Jersey 10", "Courier New", monospace';
           ctx.fillStyle = "#F2E3BC";
           ctx.textBaseline = "middle";
-          ctx.fillText(`Max ${rod.maxDepth}m`, 71, maxDY + 1);
+          ctx.fillText(`Max ${rod.maxDepth}m`, 73, maxDY + 1);
           ctx.textBaseline = "alphabetic";
         }
 
@@ -1975,8 +1975,11 @@
         this.drawLine(tip.x, tip.y, dropX, dropY, 10, "#e64833");
         this.drawBobber(dropX, dropY);
       } else if (this.state === "SETUP" || this.state === "CHARGING") {
-        this.drawLine(tip.x, tip.y, tip.x + 6, tip.y + 42, 4, "#e64833");
-        this.drawBobber(tip.x + 6, tip.y + 42);
+        this.drawLine(tip.x, tip.y, tip.x + 6, tip.y + 30, 3, "#e64833");
+        this.ctx.fillStyle = "#2A1A14";
+        this.ctx.fillRect(Math.round(tip.x + 3), Math.round(tip.y + 28), 6, 6);
+        this.ctx.fillStyle = "#e64833";
+        this.ctx.fillRect(Math.round(tip.x + 4), Math.round(tip.y + 29), 4, 4);
       } else if (this.state === "CASTING" && this.castFlight) {
         const f = this.castFlight;
         const u = clamp(f.t, 0, 1);
@@ -2230,6 +2233,9 @@
         ctx.fillStyle = f.tension > 0.7 ? "#C43522" : f.tension > 0.45 ? "#E6B84C" : "#F2E3BC";
         ctx.fillRect(tensX + 2, trackY + trackH - tensH, tensW - 4, tensH);
       }
+      const warnY = Math.round(trackY + trackH * 0.30);
+      ctx.fillStyle = "#C43522";
+      ctx.fillRect(tensX - 2, warnY, tensW + 4, 2);
 
       ctx.font = '17px "Jersey 10", "Courier New", monospace';
       ctx.textAlign = "center";

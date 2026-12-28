@@ -363,7 +363,6 @@
     if (victory) {
       prize = VICTORY_PRIZE;
       this.wallet += prize;
-      this.todayEarned += prize;
       this.persistent.bossDefeated = true;
       if (this.persistent.bestBossTime == null || clearTime < this.persistent.bestBossTime) {
         this.persistent.bestBossTime = clearTime;

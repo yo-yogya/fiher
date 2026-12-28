@@ -722,6 +722,13 @@
         fightMode: this.fight ? (this.fight.telegraph ? "surge" : this.fight.mode) : "cruise",
         hasSavedRun: this.hasSavedRun(),
         savedDay: this.persistent.run ? this.persistent.run.day : null,
+        savedRun: this.persistent.run ? {
+          day: this.persistent.run.day,
+          wallet: this.persistent.run.wallet || 0,
+          castsLeft: this.persistent.run.castsLeft,
+          castsMax: this.persistent.run.castsMax,
+          rodLv: this.persistent.run.rodLv || 1,
+        } : null,
         allMaxed: this.isAllUpgradesMaxed ? this.isAllUpgradesMaxed() : false,
         bossDefeated: Boolean(this.persistent.bossDefeated),
         bestBossTime: this.persistent.bestBossTime || null,

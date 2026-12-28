@@ -334,6 +334,7 @@
           <button id="btn-continue" class="buoy-btn big hidden" type="button">Continue day 1</button>
           <button id="btn-play" class="buoy-btn big" type="button">New voyage</button>
         </div>
+        <p id="title-save-meta" class="save-meta hidden"></p>
 
         <div id="title-confirm" class="confirm-block hidden" role="alertdialog" aria-labelledby="title-confirm-msg">
           <p id="title-confirm-msg" class="confirm-msg">Replace your saved Day 1 run and start fresh?</p>
@@ -374,7 +375,7 @@
         </div>
 
         <div class="fish-row-wrap">
-          <div id="title-parade" class="sprite-parade" role="list" aria-label="Fish collection"></div>
+          <ul id="title-parade" class="sprite-parade" aria-label="Fish collection"></ul>
           <p id="title-fish-caption" class="fish-caption" aria-live="polite">Fish log: 0 / 12 caught</p>
         </div>
       </div>
@@ -384,11 +385,11 @@
       <div class="shop-shell">
         <div class="box-topbar">
           <div class="day-meter-wrap">
-            <div class="day-badge compact"><span id="shop-day">1</span></div>
+            <div class="day-badge compact"><span class="day-badge-lbl">DAY</span><span id="shop-day">1</span></div>
             <div class="enamel-bar quota-pill compact">
               <div class="quota-fill carry" id="shop-quota-carry"></div>
               <div class="quota-fill earned" id="shop-quota-earned"></div>
-              <span class="pill-text" id="shop-quota-text">0 / 110</span>
+              <span class="pill-text" id="shop-quota-text">0 / 110 cr</span>
             </div>
           </div>
 
@@ -414,23 +415,23 @@
         </div>
 
         <div class="tackle-lid-tabs" role="tablist" aria-label="Tackle Box Tabs">
-          <button type="button" class="lid-tab active" data-tab="bait" title="Bait Upgrades" aria-label="Bait Upgrades">
+          <button type="button" class="lid-tab active" role="tab" aria-selected="true" data-tab="bait" title="Bait Upgrades" aria-label="Bait Upgrades">
             <svg><use href="#ico-lure" /></svg>
             <span>Bait</span>
           </button>
-          <button type="button" class="lid-tab" data-tab="rod" title="Fishing Rod Upgrades" aria-label="Fishing Rod Upgrades">
+          <button type="button" class="lid-tab" role="tab" aria-selected="false" data-tab="rod" title="Fishing Rod Upgrades" aria-label="Fishing Rod Upgrades">
             <svg><use href="#ico-rod" /></svg>
             <span>Rods</span>
           </button>
-          <button type="button" class="lid-tab" data-tab="gear" title="Sonar &amp; Reel Gear" aria-label="Sonar and Reel Gear">
+          <button type="button" class="lid-tab" role="tab" aria-selected="false" data-tab="gear" title="Sonar &amp; Reel Gear" aria-label="Sonar and Reel Gear">
             <svg><use href="#ico-hat" /></svg>
             <span>Gear</span>
           </button>
-          <button type="button" class="lid-tab" data-tab="all" title="Overview" aria-label="Quick Upgrade Overview">
+          <button type="button" class="lid-tab" role="tab" aria-selected="false" data-tab="all" title="Overview" aria-label="Quick Upgrade Overview">
             <svg><use href="#ico-box" /></svg>
             <span>Overview</span>
           </button>
-          <button type="button" class="lid-tab" data-tab="log" title="Fish Index" aria-label="Fish Index">
+          <button type="button" class="lid-tab" role="tab" aria-selected="false" data-tab="log" title="Fish Index" aria-label="Fish Index">
             <svg><use href="#ico-star" /></svg>
             <span>Index</span>
           </button>
@@ -514,9 +515,12 @@
         </div>
 
         <div class="reward-strip">
-          <svg class="reward-coins"><use href="#ico-coins" /></svg>
-          <span class="reward-lbl">Total earned</span>
-          <strong id="catch-earned" class="reward-val">+32 cr</strong>
+          <div class="reward-top">
+            <svg class="reward-coins"><use href="#ico-coins" /></svg>
+            <span class="reward-lbl">Total earned</span>
+            <strong id="catch-earned" class="reward-val">+32 cr</strong>
+          </div>
+          <span id="catch-earned-detail" class="reward-breakdown"></span>
         </div>
 
         <div class="modal-actions">
@@ -536,6 +540,8 @@
           <button id="btn-dayend-shop" class="wood-btn" type="button">Tackle Box</button>
           <button id="btn-dayend-next" class="buoy-btn" type="button">Start day 2</button>
           <button id="btn-dayend-retry" class="buoy-btn hidden" type="button">Try again</button>
+          <button id="btn-dayend-index" class="wood-btn hidden" type="button">Fish Index</button>
+          <button id="btn-dayend-title" class="paper-btn hidden" type="button">Title screen</button>
         </div>
       </div>
     </section>

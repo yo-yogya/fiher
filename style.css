@@ -321,7 +321,14 @@ input:focus-visible,
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
+}
+
+.save-meta {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--wood-dark);
+  margin: -4px 0 12px;
 }
 
 .confirm-block {
@@ -471,11 +478,16 @@ input:focus-visible,
 }
 
 .sprite-parade {
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
+}
+
+.sprite-parade li {
+  display: inline-flex;
 }
 
 .pix-sprite {
@@ -1228,14 +1240,27 @@ input:focus-visible,
 
 .reward-strip {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 2px;
   padding: 8px 12px;
   background: var(--sea);
   color: var(--paper);
   border: 2px solid var(--ink);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
+}
+
+.reward-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reward-breakdown {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--paper-shade);
 }
 
 .reward-coins {

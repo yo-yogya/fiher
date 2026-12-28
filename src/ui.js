@@ -49,6 +49,7 @@
 
     overlayTitle: $("overlay-title"),
     titleActions: $("title-actions"),
+    titleSaveMeta: $("title-save-meta"),
     titleConfirm: $("title-confirm"),
     titleConfirmMsg: $("title-confirm-msg"),
     titleConfirmSlot: $("title-confirm-slot"),
@@ -73,6 +74,7 @@
     catchPrizeRow: $("catch-prize-row"),
     catchPrizeVal: $("catch-prize-val"),
     catchEarned: $("catch-earned"),
+    catchEarnedDetail: $("catch-earned-detail"),
     btnNextCast: $("btn-next-cast"),
     btnCatchShop: $("btn-catch-shop"),
     btnCatchClose: $("btn-catch-close"),
@@ -118,6 +120,8 @@
     btnDayendShop: $("btn-dayend-shop"),
     btnDayendNext: $("btn-dayend-next"),
     btnDayendRetry: $("btn-dayend-retry"),
+    btnDayendIndex: $("btn-dayend-index"),
+    btnDayendTitle: $("btn-dayend-title"),
 
     overlayPause: $("overlay-pause"),
     pauseActions: $("pause-actions"),
@@ -216,10 +220,10 @@
         ? `${fish.name} (${tierLabel}) — ${entry.count} caught`
         : `Uncaught species (${tierLabel})`;
 
+      const li = document.createElement("li");
       const box = document.createElement("button");
       box.type = "button";
       box.className = "pix-sprite" + (entry ? "" : " uncaught");
-      box.setAttribute("role", "listitem");
       box.setAttribute("aria-label", label);
       box.title = label;
       applySpriteStyle(box, fish, 32);
@@ -230,7 +234,8 @@
       box.addEventListener("focus", show);
       box.addEventListener("mouseleave", reset);
       box.addEventListener("blur", reset);
-      els.titleParade.appendChild(box);
+      li.appendChild(box);
+      els.titleParade.appendChild(li);
     }
   }
 
@@ -267,11 +272,17 @@
         els.btnContinue.textContent = `Continue day ${snap.savedDay}`;
         els.btnContinue.className = "buoy-btn big";
         els.btnPlay.className = "wood-btn";
+        const r = snap.savedRun;
+        if (r) {
+          els.titleSaveMeta.textContent = `Saved: ${Number(r.wallet || 0).toLocaleString()} cr · ${r.castsLeft ?? 0}/${r.castsMax ?? 8} casts left · Rod Lv.${r.rodLv || 1}`;
+          els.titleSaveMeta.classList.remove("hidden");
+        }
         if (els.titleCastWrap.parentElement !== els.titleConfirmSlot) {
           els.titleConfirmSlot.appendChild(els.titleCastWrap);
         }
       } else {
         els.btnContinue.classList.add("hidden");
+        els.titleSaveMeta.classList.add("hidden");
         els.btnPlay.className = "buoy-btn big";
         els.titleConfirm.classList.add("hidden");
         els.titleActions.classList.remove("hidden");
@@ -492,8 +503,11 @@
     } else {
       els.catchPrizeRow.classList.add("hidden");
     }
-    const multText = `×${summary.alignMult.toFixed(2)}` + (summary.streak >= 2 ? ` • Streak ×${summary.streakMult.toFixed(2)}` : "");
-    els.catchEarned.textContent = `+${summary.totalEarned} cr (${multText})`;
+    const multText = `×${summary.alignMult.toFixed(2)}` + (summary.streak >= 2 ? ` · Streak ×${summary.streakMult.toFixed(2)}` : "");
+    els.catchEarned.textContent = `+${summary.totalEarned} cr`;
+    els.catchEarnedDetail.textContent = summary.firstPrize > 0
+      ? `Fish +${summary.earned} (${multText}) + First-catch bonus +${summary.firstPrize}`
+      : `Fish payout (${multText})`;
     els.btnNextCast.textContent = engine.castsLeft <= 0 ? "FINISH DAY [SPACE]" : "NEXT CAST [SPACE]";
     els.overlayCatch.classList.remove("hidden");
   }
@@ -690,7 +704,7 @@
 
     els.indexProgressLabel.textContent = `${discovered} / ${totalSpecies} Discovered`;
     els.indexProgressFill.style.width = `${Math.round((discovered / Math.max(1, totalSpecies)) * 100)}%`;
-    els.indexPrizesText.textContent = `First-Catch Prizes: ${claimedPrizes} / ${totalPrizes} cr`;
+    els.indexPrizesText.textContent = `First-Catch Prizes: ${claimedPrizes.toLocaleString()} / ${totalPrizes.toLocaleString()} cr`;
     for (const btn of els.indexFilterBtns) {
       btn.classList.toggle("active", btn.dataset.tier === indexTierFilter);
     }
@@ -764,7 +778,7 @@
   function renderShop(snap) {
     const total = snap.carryIn + snap.todayEarned;
     els.shopDay.textContent = snap.day;
-    els.shopQuotaText.textContent = `${total} / ${snap.dayQuota}`;
+    els.shopQuotaText.textContent = `${total} / ${snap.dayQuota} cr`;
     const carryPct = Math.min(100, (snap.carryIn / Math.max(1, snap.dayQuota)) * 100);
     const earnedPct = Math.min(100 - carryPct, (snap.todayEarned / Math.max(1, snap.dayQuota)) * 100);
     els.shopQuotaCarry.style.width = `${carryPct}%`;
@@ -774,7 +788,11 @@
     const discovered = D.FISH.filter((f) => (snap.log || {})[f.id]).length;
     els.shopLogCount.textContent = `${discovered}/${D.FISH.length}`;
 
-    els.lidTabs.forEach((t) => t.classList.toggle("active", t.dataset.tab === activeTab));
+    els.lidTabs.forEach((t) => {
+      const sel = t.dataset.tab === activeTab;
+      t.classList.toggle("active", sel);
+      t.setAttribute("aria-selected", sel ? "true" : "false");
+    });
 
     els.shopBossCallout.classList.toggle("hidden", !snap.allMaxed);
     els.indexToolbar.classList.toggle("hidden", activeTab !== "log");
@@ -882,6 +900,7 @@
       engine.setPaused(true);
     }
     els.overlayHelp.classList.remove("hidden");
+    els.btnHelpOk.focus();
   }
 
   function closeHelp() {
@@ -912,6 +931,8 @@
       els.btnDayendNext.classList.remove("hidden");
       els.btnDayendNext.textContent = `Start day ${summary.day + 1}`;
       els.btnDayendRetry.classList.add("hidden");
+      els.btnDayendIndex.classList.add("hidden");
+      els.btnDayendTitle.classList.add("hidden");
       els.dayendNextNote.textContent = summary.carryOut > 0
         ? `+${summary.carryOut} extra cr carries forward to Day ${summary.day + 1}'s ${summary.nextQuota} cr quota.`
         : `Exact quota hit. Day ${summary.day + 1} quota is ${summary.nextQuota} cr.`;
@@ -923,6 +944,8 @@
       els.btnDayendShop.classList.add("hidden");
       els.btnDayendNext.classList.add("hidden");
       els.btnDayendRetry.classList.remove("hidden");
+      els.btnDayendIndex.classList.remove("hidden");
+      els.btnDayendTitle.classList.remove("hidden");
       els.dayendNextNote.textContent = `Missed by ${summary.quota - summary.totalTowardQuota} cr. Best Day Reached: Day ${engine.persistent.bestDay}.`;
     }
 
@@ -1036,7 +1059,9 @@
     SFX.uiClick();
     if (engine.hasSavedRun()) {
       const savedDay = engine.persistent.run ? engine.persistent.run.day : 1;
-      els.titleConfirmMsg.textContent = `Replace your saved Day ${savedDay} run and start Day 1?`;
+      els.titleConfirmMsg.textContent = savedDay === 1
+        ? "Reset your saved Day 1 run and start over?"
+        : `Replace your saved Day ${savedDay} run and start Day 1?`;
       els.titleActions.classList.add("hidden");
       els.titleConfirm.classList.remove("hidden");
       els.btnConfirmCancel.focus();
@@ -1158,7 +1183,9 @@
 
   els.btnRestart.onclick = () => {
     SFX.uiClick();
-    els.pauseConfirmMsg.textContent = `Replace your Day ${engine.day} voyage and start Day 1?`;
+    els.pauseConfirmMsg.textContent = engine.day === 1
+      ? "Reset your Day 1 voyage and start over?"
+      : `Replace your Day ${engine.day} voyage and start Day 1?`;
     els.pauseActions.classList.add("hidden");
     els.pauseConfirm.classList.remove("hidden");
     els.btnPauseConfirmCancel.focus();
@@ -1184,6 +1211,14 @@
     SFX.uiClick();
     els.overlayDayEnd.classList.add("hidden");
     engine.resetRunState(true);
+  };
+
+  els.btnDayendIndex.onclick = () => openShop("dayend", "log");
+
+  els.btnDayendTitle.onclick = () => {
+    SFX.uiClick();
+    els.overlayDayEnd.classList.add("hidden");
+    engine.resetRunState(false);
   };
 
   els.btnBossHud.onclick = () => {

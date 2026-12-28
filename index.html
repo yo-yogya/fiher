@@ -316,18 +316,20 @@
           </div>
         </div>
 
-        <div id="title-cast-wrap" class="cast-limit-block">
-          <div class="cast-limit-bar">
-            <span class="cast-limit-lbl">Casts per day</span>
-            <div class="cast-limit-btns" role="group" aria-label="Casts per day">
-              <button type="button" class="cast-limit-btn" data-casts="5">5</button>
-              <button type="button" class="cast-limit-btn active" data-casts="8">8</button>
-              <button type="button" class="cast-limit-btn" data-casts="10">10</button>
-              <button type="button" class="cast-limit-btn" data-casts="12">12</button>
-              <button type="button" class="cast-limit-btn" data-casts="15">15</button>
+        <div id="title-cast-home">
+          <div id="title-cast-wrap" class="cast-limit-block">
+            <div class="cast-limit-bar">
+              <span class="cast-limit-lbl">Casts per day</span>
+              <div class="cast-limit-btns" role="group" aria-label="Casts per day">
+                <button type="button" class="cast-limit-btn" data-casts="5" aria-pressed="false">5</button>
+                <button type="button" class="cast-limit-btn active" data-casts="8" aria-pressed="true">8</button>
+                <button type="button" class="cast-limit-btn" data-casts="10" aria-pressed="false">10</button>
+                <button type="button" class="cast-limit-btn" data-casts="12" aria-pressed="false">12</button>
+                <button type="button" class="cast-limit-btn" data-casts="15" aria-pressed="false">15</button>
+              </div>
             </div>
+            <p class="cast-limit-note">Sets each day's casts and scales the daily quota to match. Changing it applies to a new voyage.</p>
           </div>
-          <p class="cast-limit-note">Sets each day's casts and scales the daily quota to match.</p>
         </div>
 
         <div class="title-keys">
@@ -526,11 +528,11 @@
           <div class="cast-limit-bar compact">
             <span class="cast-limit-lbl">Casts / day</span>
             <div class="cast-limit-btns" role="group" aria-label="Casts per day">
-              <button type="button" class="cast-limit-btn" data-casts="5">5</button>
-              <button type="button" class="cast-limit-btn active" data-casts="8">8</button>
-              <button type="button" class="cast-limit-btn" data-casts="10">10</button>
-              <button type="button" class="cast-limit-btn" data-casts="12">12</button>
-              <button type="button" class="cast-limit-btn" data-casts="15">15</button>
+              <button type="button" class="cast-limit-btn" data-casts="5" aria-pressed="false">5</button>
+              <button type="button" class="cast-limit-btn active" data-casts="8" aria-pressed="true">8</button>
+              <button type="button" class="cast-limit-btn" data-casts="10" aria-pressed="false">10</button>
+              <button type="button" class="cast-limit-btn" data-casts="12" aria-pressed="false">12</button>
+              <button type="button" class="cast-limit-btn" data-casts="15" aria-pressed="false">15</button>
             </div>
           </div>
           <p class="cast-limit-note">Updates today's casts and scales the quota.</p>

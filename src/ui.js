@@ -50,6 +50,9 @@
     titleActions: $("title-actions"),
     titleConfirm: $("title-confirm"),
     titleConfirmMsg: $("title-confirm-msg"),
+    titleConfirmSlot: $("title-confirm-slot"),
+    titleCastHome: $("title-cast-home"),
+    titleCastWrap: $("title-cast-wrap"),
     titleParade: $("title-parade"),
     btnPlay: $("btn-play"),
     btnContinue: $("btn-continue"),
@@ -236,11 +239,17 @@
         els.btnContinue.textContent = `Continue day ${snap.savedDay}`;
         els.btnContinue.className = "buoy-btn big";
         els.btnPlay.className = "wood-btn";
+        if (els.titleCastWrap.parentElement !== els.titleConfirmSlot) {
+          els.titleConfirmSlot.appendChild(els.titleCastWrap);
+        }
       } else {
         els.btnContinue.classList.add("hidden");
         els.btnPlay.className = "buoy-btn big";
         els.titleConfirm.classList.add("hidden");
         els.titleActions.classList.remove("hidden");
+        if (els.titleCastWrap.parentElement !== els.titleCastHome) {
+          els.titleCastHome.appendChild(els.titleCastWrap);
+        }
       }
     }
 
@@ -312,7 +321,9 @@
       }
     }
     for (const btn of els.castLimitBtns) {
-      btn.classList.toggle("active", Number(btn.dataset.casts) === snap.castsPerDay);
+      const active = Number(btn.dataset.casts) === snap.castsPerDay;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
     }
 
     els.hudRodLv.textContent = `Lv.${snap.rodLv}`;

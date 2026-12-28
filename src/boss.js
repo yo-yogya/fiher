@@ -42,9 +42,9 @@
     SFX.unlock();
     this.clearCastObjects();
     const layout = this.getLayout();
-    const boatW = Math.round(clamp(layout.w * 0.135, 130, 184));
+    const boatW = Math.round(clamp(layout.w * 0.135, 100, 184));
     const boatH = Math.round(boatW * (228 / 344));
-    const size = Math.round(clamp(layout.w * 0.13, 138, 182));
+    const size = Math.round(clamp(layout.w * 0.13, 106, 182));
     const waterCy = this.getKrakenWaterY(layout, size);
 
     this.boss = {
@@ -393,9 +393,9 @@
     const b = this.boss;
     if (!b) return;
     const layout = this.getLayout();
-    b.boatW = Math.round(clamp(layout.w * 0.135, 130, 184));
+    b.boatW = Math.round(clamp(layout.w * 0.135, 100, 184));
     b.boatH = Math.round(b.boatW * (228 / 344));
-    b.size = Math.round(clamp(layout.w * 0.13, 138, 182));
+    b.size = Math.round(clamp(layout.w * 0.13, 106, 182));
     b.baseY = this.getKrakenWaterY(layout, b.size);
 
     if (b.lightning > 0) b.lightning = Math.max(0, b.lightning - dt * 1.4);

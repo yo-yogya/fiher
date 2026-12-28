@@ -745,7 +745,7 @@
       const deckClear = this.state === "TITLE"
         ? 44
         : this.isBossState && this.isBossState()
-          ? 70
+          ? isCompact ? 112 : 70
           : isCompact
             ? 176
             : 120;

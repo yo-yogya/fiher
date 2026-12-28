@@ -55,6 +55,7 @@
     titleCastHome: $("title-cast-home"),
     titleCastWrap: $("title-cast-wrap"),
     titleParade: $("title-parade"),
+    titleFishCaption: $("title-fish-caption"),
     btnTitleHelp: $("btn-title-help"),
     btnPlay: $("btn-play"),
     btnContinue: $("btn-continue"),
@@ -195,16 +196,40 @@
     `;
   }
 
-  function buildTitleParade() {
+  let lastParadeKey = "";
+
+  function buildTitleParade(log) {
+    const safeLog = log || {};
+    const key = D.FISH.map((f) => safeLog[f.id] ? safeLog[f.id].count : 0).join(",");
+    if (key === lastParadeKey && els.titleParade.childElementCount === D.FISH.length) return;
+    lastParadeKey = key;
+
+    const discovered = D.FISH.filter((f) => safeLog[f.id]).length;
+    const defaultText = `${discovered} / ${D.FISH.length} species caught — hover or focus a fish`;
+    els.titleFishCaption.textContent = defaultText;
     els.titleParade.innerHTML = "";
-    const showcaseIds = ["sea_snail", "harbor_minnow", "gilded_perch", "prism_trout", "king_crab", "ember_sunfish", "solara_crownfish"];
-    for (const id of showcaseIds) {
-      const fish = D.FISH.find((f) => f.id === id);
-      if (!fish) continue;
-      const box = document.createElement("div");
-      box.className = "pix-sprite";
-      box.title = `${fish.name} (${D.TIER_NAMES[fish.tier]})`;
-      applySpriteStyle(box, fish, 48);
+
+    for (const fish of D.FISH) {
+      const entry = safeLog[fish.id];
+      const tierLabel = `T${fish.tier} ${D.TIER_NAMES[fish.tier]}`;
+      const label = entry
+        ? `${fish.name} (${tierLabel}) — ${entry.count} caught`
+        : `Uncaught species (${tierLabel})`;
+
+      const box = document.createElement("button");
+      box.type = "button";
+      box.className = "pix-sprite" + (entry ? "" : " uncaught");
+      box.setAttribute("role", "listitem");
+      box.setAttribute("aria-label", label);
+      box.title = label;
+      applySpriteStyle(box, fish, 32);
+
+      const show = () => { els.titleFishCaption.textContent = label; };
+      const reset = () => { els.titleFishCaption.textContent = defaultText; };
+      box.addEventListener("mouseenter", show);
+      box.addEventListener("focus", show);
+      box.addEventListener("mouseleave", reset);
+      box.addEventListener("blur", reset);
       els.titleParade.appendChild(box);
     }
   }
@@ -236,6 +261,7 @@
     const isTitle = snap.state === "TITLE";
     els.overlayTitle.classList.toggle("hidden", !isTitle);
     if (isTitle) {
+      buildTitleParade(snap.log);
       const hasSave = Boolean(snap.hasSavedRun && snap.savedDay);
       if (hasSave) {
         els.btnContinue.textContent = `Continue day ${snap.savedDay}`;
@@ -975,7 +1001,7 @@
   SFX.setMuted(Boolean(engine.persistent.muted));
   window.FG.ENGINE = engine;
 
-  buildTitleParade();
+  buildTitleParade(engine.persistent.log);
   renderUI(engine.getSnapshot());
 
   function startNewVoyage() {

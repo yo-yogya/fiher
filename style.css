@@ -437,22 +437,48 @@ input:focus-visible,
   pointer-events: none;
 }
 
+.fish-row-wrap {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px solid var(--paper-line);
+}
+
 .sprite-parade {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 6px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 2px solid var(--paper-line);
 }
 
 .pix-sprite {
-  width: 48px;
-  height: 48px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.pix-sprite.uncaught {
+  filter: brightness(0);
+  opacity: 0.34;
+}
+
+.pix-sprite.uncaught:hover,
+.pix-sprite.uncaught:focus-visible {
+  opacity: 0.72;
+}
+
+.fish-caption {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--wood-dark);
+  min-height: 18px;
 }
 
 /* ===================================================

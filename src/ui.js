@@ -47,9 +47,14 @@
     phaseBanner: $("phase-banner"),
 
     overlayTitle: $("overlay-title"),
+    titleActions: $("title-actions"),
+    titleConfirm: $("title-confirm"),
+    titleConfirmMsg: $("title-confirm-msg"),
     titleParade: $("title-parade"),
     btnPlay: $("btn-play"),
     btnContinue: $("btn-continue"),
+    btnConfirmNew: $("btn-confirm-new"),
+    btnConfirmCancel: $("btn-confirm-cancel"),
 
     overlayCatch: $("overlay-catch"),
     catchBadges: $("catch-badges"),
@@ -109,11 +114,16 @@
     btnDayendRetry: $("btn-dayend-retry"),
 
     overlayPause: $("overlay-pause"),
+    pauseActions: $("pause-actions"),
+    pauseConfirm: $("pause-confirm"),
+    pauseConfirmMsg: $("pause-confirm-msg"),
     btnResume: $("btn-resume"),
     btnResumeX: $("btn-resume-x"),
     btnPauseShop: $("btn-pause-shop"),
     btnEndDayEarly: $("btn-end-day-early"),
     btnRestart: $("btn-restart"),
+    btnPauseConfirmNew: $("btn-pause-confirm-new"),
+    btnPauseConfirmCancel: $("btn-pause-confirm-cancel"),
 
     overlayHelp: $("overlay-help"),
     btnCloseHelp: $("btn-close-help"),
@@ -221,11 +231,16 @@
     const isTitle = snap.state === "TITLE";
     els.overlayTitle.classList.toggle("hidden", !isTitle);
     if (isTitle) {
-      if (snap.hasSavedRun && snap.savedDay) {
-        els.btnContinue.textContent = `CONTINUE DAY ${snap.savedDay}`;
-        els.btnContinue.classList.remove("hidden");
+      const hasSave = Boolean(snap.hasSavedRun && snap.savedDay);
+      if (hasSave) {
+        els.btnContinue.textContent = `Continue day ${snap.savedDay}`;
+        els.btnContinue.className = "buoy-btn big";
+        els.btnPlay.className = "wood-btn";
       } else {
         els.btnContinue.classList.add("hidden");
+        els.btnPlay.className = "buoy-btn big";
+        els.titleConfirm.classList.add("hidden");
+        els.titleActions.classList.remove("hidden");
       }
     }
 
@@ -871,7 +886,17 @@
   }
 
   function handleEscape() {
-    if (!els.overlayBossResult.classList.contains("hidden")) {
+    if (!els.titleConfirm.classList.contains("hidden")) {
+      els.titleConfirm.classList.add("hidden");
+      els.titleActions.classList.remove("hidden");
+      els.btnPlay.focus();
+      return;
+    } else if (!els.pauseConfirm.classList.contains("hidden")) {
+      els.pauseConfirm.classList.add("hidden");
+      els.pauseActions.classList.remove("hidden");
+      els.btnRestart.focus();
+      return;
+    } else if (!els.overlayBossResult.classList.contains("hidden")) {
       return;
     } else if (!els.overlayHelp.classList.contains("hidden")) {
       closeHelp();
@@ -883,6 +908,8 @@
       els.overlayPause.classList.add("hidden");
       engine.setPaused(false);
     } else if (!["TITLE", "DAYEND", "GAMEOVER"].includes(engine.state)) {
+      els.pauseConfirm.classList.add("hidden");
+      els.pauseActions.classList.remove("hidden");
       engine.setPaused(true);
       els.overlayPause.classList.remove("hidden");
     }
@@ -907,13 +934,39 @@
   buildTitleParade();
   renderUI(engine.getSnapshot());
 
-  els.btnPlay.onclick = () => {
+  function startNewVoyage() {
     SFX.unlock();
     SFX.uiClick();
+    els.titleConfirm.classList.add("hidden");
+    els.titleActions.classList.remove("hidden");
+    els.pauseConfirm.classList.add("hidden");
+    els.pauseActions.classList.remove("hidden");
     els.overlayDayEnd.classList.add("hidden");
     els.overlayPause.classList.add("hidden");
     engine.resetRunState(true);
-    showBanner("Match Aim (wind!), Depth (sonar), Lure, then hold SPACE to cast!", 3.2);
+    showBanner("Match Aim (wind), Depth (sonar), and Lure, then hold SPACE to cast.", 3.2);
+  }
+
+  els.btnPlay.onclick = () => {
+    SFX.unlock();
+    SFX.uiClick();
+    if (engine.hasSavedRun()) {
+      const savedDay = engine.persistent.run ? engine.persistent.run.day : 1;
+      els.titleConfirmMsg.textContent = `Replace your saved Day ${savedDay} run and start Day 1?`;
+      els.titleActions.classList.add("hidden");
+      els.titleConfirm.classList.remove("hidden");
+      els.btnConfirmCancel.focus();
+      return;
+    }
+    startNewVoyage();
+  };
+
+  els.btnConfirmNew.onclick = startNewVoyage;
+  els.btnConfirmCancel.onclick = () => {
+    SFX.uiClick();
+    els.titleConfirm.classList.add("hidden");
+    els.titleActions.classList.remove("hidden");
+    els.btnPlay.focus();
   };
 
   els.btnContinue.onclick = () => {
@@ -1020,8 +1073,18 @@
 
   els.btnRestart.onclick = () => {
     SFX.uiClick();
-    els.overlayPause.classList.add("hidden");
-    engine.resetRunState(true);
+    els.pauseConfirmMsg.textContent = `Replace your Day ${engine.day} voyage and start Day 1?`;
+    els.pauseActions.classList.add("hidden");
+    els.pauseConfirm.classList.remove("hidden");
+    els.btnPauseConfirmCancel.focus();
+  };
+
+  els.btnPauseConfirmNew.onclick = startNewVoyage;
+  els.btnPauseConfirmCancel.onclick = () => {
+    SFX.uiClick();
+    els.pauseConfirm.classList.add("hidden");
+    els.pauseActions.classList.remove("hidden");
+    els.btnRestart.focus();
   };
 
   els.btnDayendShop.onclick = () => openShop("dayend", "all");

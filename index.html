@@ -307,6 +307,15 @@
           <button id="btn-play" class="buoy-btn big" type="button">New voyage</button>
         </div>
 
+        <div id="title-confirm" class="confirm-block hidden" role="alertdialog" aria-labelledby="title-confirm-msg">
+          <p id="title-confirm-msg" class="confirm-msg">Replace your saved Day 1 run and start fresh?</p>
+          <div id="title-confirm-slot"></div>
+          <div class="confirm-actions">
+            <button id="btn-confirm-new" class="buoy-btn" type="button">Start new voyage</button>
+            <button id="btn-confirm-cancel" class="paper-btn" type="button">Cancel</button>
+          </div>
+        </div>
+
         <div id="title-cast-wrap" class="cast-limit-block">
           <div class="cast-limit-bar">
             <span class="cast-limit-lbl">Casts per day</span>
@@ -526,11 +535,18 @@
           </div>
           <p class="cast-limit-note">Updates today's casts and scales the quota.</p>
         </div>
-        <div class="modal-actions stack">
+        <div id="pause-actions" class="modal-actions stack">
           <button id="btn-resume" class="buoy-btn" type="button">Resume fishing</button>
           <button id="btn-pause-shop" class="wood-btn" type="button">Open Tackle Box</button>
           <button id="btn-end-day-early" class="wood-btn" type="button">End day early</button>
           <button id="btn-restart" class="paper-btn" type="button">New voyage</button>
+        </div>
+        <div id="pause-confirm" class="confirm-block hidden" role="alertdialog" aria-labelledby="pause-confirm-msg">
+          <p id="pause-confirm-msg" class="confirm-msg">Replace your current voyage and start Day 1?</p>
+          <div class="confirm-actions">
+            <button id="btn-pause-confirm-new" class="buoy-btn" type="button">Start new voyage</button>
+            <button id="btn-pause-confirm-cancel" class="paper-btn" type="button">Cancel</button>
+          </div>
         </div>
       </div>
     </section>

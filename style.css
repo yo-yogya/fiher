@@ -299,6 +299,28 @@ input:focus-visible,
   margin-bottom: 16px;
 }
 
+.confirm-block {
+  padding: 12px 0;
+  margin-bottom: 16px;
+  border-top: 2px solid var(--buoy);
+  border-bottom: 2px solid var(--buoy);
+  text-align: left;
+}
+
+.confirm-msg {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
 .cast-limit-block {
   padding-top: 12px;
   border-top: 2px solid var(--paper-line);

@@ -739,15 +739,24 @@
     getLayout() {
       const w = this.width;
       const h = this.height;
-      const waterY = Math.round(h * 0.445);
-      const seabedY = h - 98;
+      const waterY = Math.round(h * 0.44);
+      const seabedY = h - 22;
+      const isCompact = w < 980;
+      const deckClear = this.state === "TITLE"
+        ? 44
+        : this.isBossState && this.isBossState()
+          ? 70
+          : isCompact
+            ? 156
+            : 108;
+      const playBottomY = Math.max(waterY + 120, h - deckClear);
       const boatW = Math.round(clamp(w * 0.165, 160, 235));
       const boatH = Math.round(boatW * (220 / 358));
       const boatX = Math.round(clamp(w * 0.055, 28, 86));
       const boatY = waterY - boatH + Math.round(boatH * 0.18);
       const zoneStartX = Math.max(boatX + boatW + 24, Math.round(w * 0.25));
       const zoneEndX = Math.round(w * 0.875);
-      return { w, h, waterY, seabedY, boatW, boatH, boatX, boatY, zoneStartX, zoneEndX };
+      return { w, h, waterY, seabedY, playBottomY, boatW, boatH, boatX, boatY, zoneStartX, zoneEndX };
     }
 
     getBoatMotion(layout) {
@@ -784,7 +793,8 @@
     }
 
     depthToY(depth, layout) {
-      return lerp(layout.waterY + 20, layout.seabedY - 12, clamp((depth - 1) / 29, 0, 1));
+      const bottom = typeof layout.playBottomY === "number" ? layout.playBottomY : layout.seabedY - 12;
+      return lerp(layout.waterY + 24, bottom - 12, clamp((depth - 1) / 29, 0, 1));
     }
 
     setupCanvas() {
@@ -847,8 +857,8 @@
           if (py >= layout.waterY - 26 && py <= layout.seabedY && px >= layout.zoneStartX - 20) {
             this.draggingCanvas = true;
             this.setAim(this.xToDist(px, layout));
-            const depthVal = 1 + clamp((py - (layout.waterY + 20)) / Math.max(1, layout.seabedY - layout.waterY - 32), 0, 1) * 29;
-            if (py > layout.waterY + 20) {
+            const depthVal = 1 + clamp((py - (layout.waterY + 24)) / Math.max(1, layout.playBottomY - layout.waterY - 36), 0, 1) * 29;
+            if (py > layout.waterY + 24) {
               this.setDepth(Math.round(depthVal * 2) / 2);
             }
           } else {
@@ -870,7 +880,7 @@
         const py = e.clientY - rect.top;
         this.setAim(this.xToDist(px, layout));
         if (py > layout.waterY + 12) {
-          const depthVal = 1 + clamp((py - (layout.waterY + 20)) / Math.max(1, layout.seabedY - layout.waterY - 32), 0, 1) * 29;
+          const depthVal = 1 + clamp((py - (layout.waterY + 24)) / Math.max(1, layout.playBottomY - layout.waterY - 36), 0, 1) * 29;
           this.setDepth(Math.round(depthVal * 2) / 2);
         }
       });
@@ -902,30 +912,27 @@
     }
 
     makeClouds() {
-      const list = [];
-      for (let i = 0; i < 6; i++) {
-        list.push({
-          x: Math.random() * 1400,
-          y: 0.08 + Math.random() * 0.22,
-          w: 68 + Math.random() * 72,
-          h: 20 + Math.random() * 14,
-          speed: 6 + Math.random() * 12,
-        });
-      }
-      return list;
+      return [
+        { x: 92, y: 0.14, w: 92, h: 24, puffs: [0, 16, 48], speed: 5.5, variant: 0 },
+        { x: 340, y: 0.25, w: 56, h: 16, puffs: [0, 14], speed: 8.2, variant: 1 },
+        { x: 650, y: 0.10, w: 128, h: 28, puffs: [0, 20, 62, 92], speed: 4.8, variant: 2 },
+        { x: 985, y: 0.21, w: 84, h: 20, puffs: [0, 18, 46], speed: 7.4, variant: 0 },
+        { x: 1210, y: 0.13, w: 64, h: 18, puffs: [0, 12], speed: 6.1, variant: 1 },
+        { x: 1520, y: 0.18, w: 108, h: 26, puffs: [0, 22, 58], speed: 5.2, variant: 2 },
+      ];
     }
 
     makeStars() {
-      const list = [];
-      for (let i = 0; i < 42; i++) {
-        list.push({
-          x: Math.random(),
-          y: Math.random() * 0.38,
-          s: Math.random() < 0.75 ? 2 : 3,
-          tw: Math.random() * 6.28,
-        });
-      }
-      return list;
+      const coords = [
+        [0.04, 0.08, 2], [0.09, 0.19, 3], [0.14, 0.06, 2], [0.18, 0.27, 2],
+        [0.23, 0.13, 2], [0.27, 0.05, 3], [0.31, 0.22, 2], [0.36, 0.11, 2],
+        [0.41, 0.30, 2], [0.45, 0.07, 2], [0.49, 0.18, 3], [0.54, 0.09, 2],
+        [0.58, 0.25, 2], [0.63, 0.14, 2], [0.67, 0.06, 3], [0.71, 0.29, 2],
+        [0.76, 0.12, 2], [0.80, 0.21, 2], [0.84, 0.08, 3], [0.88, 0.17, 2],
+        [0.92, 0.05, 2], [0.95, 0.26, 2], [0.07, 0.33, 2], [0.34, 0.34, 2],
+        [0.52, 0.32, 2], [0.74, 0.33, 2], [0.90, 0.31, 2], [0.61, 0.20, 2],
+      ];
+      return coords.map(([x, y, s], i) => ({ x, y, s, tw: i * 0.71 }));
     }
 
     makeBubbles() {
@@ -1593,11 +1600,22 @@
       for (const c of this.clouds) {
         const y = Math.round(c.y * layout.h);
         const x = Math.round(c.x);
-        ctx.fillStyle = "rgba(255, 248, 232, 0.72)";
-        ctx.fillRect(x, y + 6, Math.round(c.w), Math.round(c.h - 6));
-        ctx.fillRect(x + 12, y, Math.round(c.w - 24), Math.round(c.h));
-        ctx.fillStyle = "rgba(182, 208, 224, 0.45)";
-        ctx.fillRect(x + 4, y + Math.round(c.h - 4), Math.round(c.w - 8), 4);
+        const w = Math.round(c.w);
+        const h = Math.round(c.h);
+        ctx.fillStyle = "#F5EBD0";
+        ctx.fillRect(x, y + Math.round(h * 0.45), w, Math.round(h * 0.55));
+        if (c.variant === 0) {
+          ctx.fillRect(x + 12, y + 4, w - 32, Math.round(h * 0.5));
+          ctx.fillRect(x + 28, y, Math.round(w * 0.34), Math.round(h * 0.45));
+        } else if (c.variant === 1) {
+          ctx.fillRect(x + 10, y + 2, w - 20, Math.round(h * 0.5));
+        } else {
+          ctx.fillRect(x + 12, y + 6, w - 28, Math.round(h * 0.45));
+          ctx.fillRect(x + 24, y, Math.round(w * 0.28), Math.round(h * 0.45));
+          ctx.fillRect(x + Math.round(w * 0.56), y + 2, Math.round(w * 0.24), Math.round(h * 0.38));
+        }
+        ctx.fillStyle = "#C7D7DC";
+        ctx.fillRect(x + 4, y + h - 4, w - 8, 4);
       }
 
       if (this.state !== "TITLE" && this.windSpeed >= 2) {
@@ -1664,12 +1682,19 @@
         ctx.fill();
       }
 
-      ctx.font = '700 12px "Fredoka", "Nunito", sans-serif';
-      ctx.fillStyle = "rgba(182, 234, 246, 0.52)";
+      ctx.font = '700 13px "Pixelify Sans", "Courier New", monospace';
+      ctx.textBaseline = "middle";
+      const safeLabelBottom = (layout.playBottomY || layout.seabedY - 12) - 8;
       for (const d of [5, 10, 15, 20, 25, 30]) {
-        const y = Math.round(this.depthToY(d, layout));
-        ctx.fillText(`${d}m`, 10, Math.min(y + 4, layout.seabedY - 8));
+        const rawY = Math.round(this.depthToY(d, layout));
+        const y = Math.min(rawY, safeLabelBottom);
+        const lbl = `${d}m`;
+        ctx.fillStyle = "rgba(20, 42, 54, 0.72)";
+        ctx.fillRect(8, y - 9, 36, 18);
+        ctx.fillStyle = "#F2E3BC";
+        ctx.fillText(lbl, 12, y + 1);
       }
+      ctx.textBaseline = "alphabetic";
 
       const curSpeed = this.current ? this.current.speed : 0.7;
       for (const b of this.bubbles) {
@@ -1708,18 +1733,67 @@
         }
       }
 
-      ctx.fillStyle = "#081621";
-      ctx.fillRect(0, layout.seabedY, layout.w, layout.h - layout.seabedY);
-      ctx.fillStyle = "#163340";
-      for (let x = 0; x < layout.w; x += 28) {
-        const rh = 6 + ((x * 37) % 18);
-        ctx.fillRect(x, layout.seabedY - rh, 28, rh + 6);
+      const floorY = layout.seabedY;
+      ctx.fillStyle = "#142624";
+      ctx.fillRect(0, floorY, layout.w, layout.h - floorY);
+      ctx.fillStyle = "#29392F";
+      ctx.fillRect(0, floorY, layout.w, 6);
+
+      const rocks = [
+        [0.01, 68, 18], [0.06, 44, 10], [0.11, 88, 24], [0.17, 52, 12],
+        [0.24, 36, 8], [0.29, 76, 20], [0.36, 58, 14], [0.43, 94, 26],
+        [0.50, 42, 10], [0.56, 82, 16], [0.64, 48, 22], [0.70, 96, 14],
+        [0.78, 60, 24], [0.85, 74, 12], [0.91, 86, 20], [0.97, 56, 14],
+      ];
+      for (const [fx, rw, rh] of rocks) {
+        const rx = Math.round(fx * layout.w);
+        ctx.fillStyle = "#193033";
+        ctx.fillRect(rx, floorY - rh, rw, rh + 8);
+        ctx.fillStyle = "#2B4646";
+        ctx.fillRect(rx + 4, floorY - rh, Math.max(8, rw - 12), 4);
+        if (rh >= 18) {
+          ctx.fillStyle = "#142624";
+          ctx.fillRect(rx + Math.round(rw * 0.55), floorY - rh + 4, Math.round(rw * 0.35), rh);
+        }
       }
-      for (let x = 36; x < layout.w; x += 110) {
-        const sway = Math.sin(this.time * 2.2 + x * 0.05) * 6;
-        ctx.fillStyle = "#1f5a4d";
-        for (let seg = 0; seg < 6; seg++) {
-          ctx.fillRect(Math.round(x + sway * (seg / 6)), layout.seabedY - seg * 9 - 8, 5, 10);
+
+      const kelp = [
+        { fx: 0.04, segs: 9, kind: "tall", lean: 1.0, phase: 0.2 },
+        { fx: 0.09, segs: 4, kind: "tuft", lean: 0.6, phase: 1.4 },
+        { fx: 0.16, segs: 11, kind: "fork", lean: 1.2, phase: 2.1 },
+        { fx: 0.26, segs: 6, kind: "leaf", lean: 0.8, phase: 0.8 },
+        { fx: 0.34, segs: 3, kind: "tuft", lean: 0.5, phase: 3.1 },
+        { fx: 0.41, segs: 10, kind: "tall", lean: 1.1, phase: 4.0 },
+        { fx: 0.48, segs: 5, kind: "leaf", lean: 0.7, phase: 1.9 },
+        { fx: 0.59, segs: 8, kind: "fork", lean: 1.0, phase: 2.8 },
+        { fx: 0.68, segs: 4, kind: "tuft", lean: 0.6, phase: 0.5 },
+        { fx: 0.74, segs: 12, kind: "tall", lean: 1.25, phase: 3.7 },
+        { fx: 0.82, segs: 7, kind: "leaf", lean: 0.9, phase: 5.1 },
+        { fx: 0.90, segs: 5, kind: "tuft", lean: 0.7, phase: 1.1 },
+        { fx: 0.96, segs: 9, kind: "fork", lean: 1.05, phase: 4.4 },
+      ];
+      for (const k of kelp) {
+        const kx = Math.round(k.fx * layout.w);
+        const swayBase = Math.sin(this.time * 1.9 + k.phase) * 5 * k.lean;
+        for (let seg = 0; seg < k.segs; seg++) {
+          const sx = Math.round(kx + swayBase * (seg / k.segs));
+          const sy = floorY - seg * 8 - 8;
+          ctx.fillStyle = seg === k.segs - 1 ? "#3F7D5B" : seg % 2 === 0 ? "#1D5648" : "#276B58";
+          ctx.fillRect(sx, sy, 4, 9);
+          if (k.kind === "leaf" && seg > 1 && seg % 2 === 0) {
+            ctx.fillStyle = "#2E755F";
+            ctx.fillRect(sx + (seg % 4 === 0 ? 4 : -6), sy + 2, 6, 4);
+          }
+          if (k.kind === "fork" && seg >= Math.floor(k.segs * 0.55)) {
+            const fx2 = Math.round(sx + 6 + (seg - k.segs * 0.5) * 1.5);
+            ctx.fillStyle = seg === k.segs - 1 ? "#3F7D5B" : "#1B4E42";
+            ctx.fillRect(fx2, sy - 2, 4, 8);
+          }
+          if (k.kind === "tuft" && seg === k.segs - 1) {
+            ctx.fillStyle = "#337254";
+            ctx.fillRect(sx - 5, sy + 2, 4, 8);
+            ctx.fillRect(sx + 5, sy + 3, 4, 7);
+          }
         }
       }
 
@@ -1727,9 +1801,15 @@
         const rod = this.getRod();
         if (rod.maxDepth < 30) {
           const maxDY = Math.round(this.depthToY(rod.maxDepth, layout));
-          ctx.font = '700 11px "Fredoka", "Nunito", sans-serif';
-          ctx.fillStyle = "rgba(255, 229, 128, 0.85)";
-          ctx.fillText(`Max ${rod.maxDepth}m`, 10, maxDY + 16);
+          ctx.fillStyle = "rgba(242, 227, 188, 0.55)";
+          ctx.fillRect(48, maxDY, 16, 2);
+          ctx.fillStyle = "#2A1A14";
+          ctx.fillRect(66, maxDY - 9, 64, 18);
+          ctx.font = '700 12px "Pixelify Sans", "Courier New", monospace';
+          ctx.fillStyle = "#F2E3BC";
+          ctx.textBaseline = "middle";
+          ctx.fillText(`Max ${rod.maxDepth}m`, 70, maxDY + 1);
+          ctx.textBaseline = "alphabetic";
         }
 
         const sonar = this.getSonar();

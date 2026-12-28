@@ -736,11 +736,12 @@
       const diffHtml = previewBait && diff !== 0
         ? ` <span class="odds-delta">(${diff > 0 ? "+" : ""}${diff}%)</span>`
         : "";
+      const caught = Boolean((snap.log || {})[entry.fish.id]);
       const row = document.createElement("div");
       row.className = "odds-row";
       row.innerHTML = `
-        <div class="odds-sprite"></div>
-        <span>${entry.fish.name}</span>
+        <div class="odds-sprite${caught ? "" : " uncaught"}"></div>
+        <span>${caught ? entry.fish.name : `??? (Tier ${entry.fish.tier})`}</span>
         <div class="odds-track"><div class="odds-fill" style="width:${pct}%;"></div></div>
         <span class="odds-val">${pct}%${diffHtml}</span>
       `;

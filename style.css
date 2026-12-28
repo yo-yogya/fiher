@@ -220,13 +220,16 @@ input:focus-visible,
 .sq-btn.action-mini {
   width: 28px;
   height: 28px;
-  padding: 0;
-  font-size: 18px;
-  line-height: 1;
+  padding: 3px;
   background: var(--sea);
   color: var(--paper);
   border-width: 2px;
   box-shadow: 0 2px 0 var(--ink);
+}
+
+.sq-btn.action-mini svg {
+  width: 18px;
+  height: 18px;
 }
 
 .sq-btn.action-mini:hover:not(:disabled) {
@@ -1603,6 +1606,11 @@ input:focus-visible,
   height: 32px;
   image-rendering: pixelated;
   background-repeat: no-repeat;
+}
+
+.odds-sprite.uncaught {
+  filter: brightness(0);
+  opacity: 0.4;
 }
 
 .odds-track {

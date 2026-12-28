@@ -1346,7 +1346,7 @@
         SFX.snap();
         this.shake = 10;
         this.addFloater(this.bobber.x, this.getLayout().waterY - 34, "LINE SNAPPED!", "#ff6652", 1.25);
-        this.showBanner("Line snapped! Lower drag [Q/A] during red surges.", 2.6);
+        this.showBanner("Line snapped! Lower drag [Q] during red surges.", 2.6);
         this.missTimer = 1.65;
         this.state = "MISSED";
         this.emitState();

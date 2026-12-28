@@ -65,10 +65,15 @@
         <rect x="7" y="7" width="2" height="4" fill="#E6B84C" />
       </symbol>
       <symbol id="ico-star" viewBox="0 0 16 16" shape-rendering="crispEdges">
-        <rect x="2" y="3" width="12" height="10" fill="currentColor" />
-        <rect x="4" y="5" width="8" height="2" fill="#2A1A14" />
-        <rect x="4" y="8" width="6" height="1" fill="#2A1A14" />
-        <rect x="4" y="10" width="5" height="1" fill="#2A1A14" />
+        <rect x="2" y="2" width="12" height="12" fill="currentColor" />
+        <rect x="3" y="3" width="4" height="10" fill="#F2E3BC" />
+        <rect x="9" y="3" width="4" height="10" fill="#F2E3BC" />
+        <rect x="7" y="2" width="2" height="12" fill="#2A1A14" />
+        <rect x="4" y="5" width="2" height="1" fill="#2A1A14" />
+        <rect x="4" y="7" width="2" height="1" fill="#2A1A14" />
+        <rect x="10" y="5" width="2" height="1" fill="#2A1A14" />
+        <rect x="10" y="7" width="2" height="1" fill="#2A1A14" />
+        <rect x="10" y="9" width="2" height="1" fill="#2A1A14" />
       </symbol>
       <symbol id="ico-close" viewBox="0 0 16 16" shape-rendering="crispEdges">
         <rect x="3" y="3" width="2" height="2" fill="currentColor" />
@@ -148,7 +153,9 @@
           <svg class="res-icon"><use href="#ico-coins" /></svg>
           <span id="hud-wallet" class="pill-num">0</span>
           <span class="pill-tag">cr</span>
-          <button id="btn-shop" class="sq-btn action-mini" type="button" aria-label="Open Tackle Box shop" title="Open Tackle Box">+</button>
+          <button id="btn-shop" class="sq-btn action-mini" type="button" aria-label="Open Tackle Box shop" title="Open Tackle Box">
+            <svg><use href="#ico-box" /></svg>
+          </button>
         </div>
 
         <div class="res-group casts-group" title="Casts left today">
@@ -157,7 +164,9 @@
             <div class="casts-top">
               <span class="pill-mini-lbl">CASTS</span>
               <span id="hud-casts-text" class="pill-num">8/8</span>
-              <button id="btn-log" class="sq-btn action-mini" type="button" aria-label="Open Fish Index" title="Open Fish Index">+</button>
+              <button id="btn-log" class="sq-btn action-mini" type="button" aria-label="Open Fish Index" title="Open Fish Index">
+                <svg><use href="#ico-star" /></svg>
+              </button>
             </div>
             <div id="hud-casts-pips" class="cast-pips-row" aria-hidden="true"></div>
           </div>

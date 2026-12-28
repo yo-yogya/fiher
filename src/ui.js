@@ -546,11 +546,14 @@
         footer = `<span class="status-pill lock">LV.${item.level - 1} FIRST</span>`;
       }
 
-      const hue = 1 + idx * 0.08;
+      const tierPalette = kind === "bait"
+        ? ["#A8603A", "#D95D48", "#358E5A", "#4A7894", "#C98D1E"]
+        : ["#7A4E32", "#4E8242", "#2F7EA6", "#5E4F7D", "#C98D1E"];
+      const swatch = tierPalette[idx % tierPalette.length] || iconColor;
       cell.innerHTML = `
         <div class="comp-title">LV.${item.level} · ${item.name.toUpperCase()}</div>
         <div class="comp-visual">
-          <svg style="color:${iconColor};"><use href="#${iconId}" /></svg>
+          <svg style="color:${swatch};"><use href="#${iconId}" /></svg>
         </div>
         <div class="comp-desc">${item.desc}</div>
         ${footer}
@@ -595,8 +598,8 @@
   function renderGearTab(snap) {
     els.shopGrid.className = "tackle-grid";
     els.shopGrid.innerHTML = "";
-    const addGroup = (items, curLv, kind, label, color) => {
-      items.forEach((item) => {
+    const addGroup = (items, curLv, kind, label, colors) => {
+      items.forEach((item, idx) => {
         const owned = item.level <= curLv;
         const isNext = item.level === curLv + 1;
         const canBuy = isNext && snap.wallet >= item.cost;
@@ -609,9 +612,10 @@
             : isNext
               ? coinPricePill(item.cost, canBuy, kind)
               : `<span class="status-pill lock">LV.${item.level - 1} FIRST</span>`;
+        const col = colors[idx % colors.length];
         cell.innerHTML = `
           <div class="comp-title">${label} LV.${item.level}</div>
-          <div class="comp-visual"><svg style="color:${color};"><use href="#${kind === "sonar" ? "ico-star" : "ico-hat"}" /></svg></div>
+          <div class="comp-visual"><svg style="color:${col};"><use href="#${kind === "sonar" ? "ico-sonar" : "ico-hat"}" /></svg></div>
           <div class="comp-desc"><strong>${item.name}:</strong> ${item.desc}</div>
           ${footer}
         `;
@@ -623,8 +627,8 @@
         els.shopGrid.appendChild(cell);
       });
     };
-    addGroup(D.SONAR_UPGRADES, snap.sonarLv, "sonar", "SONAR", "#7cebf7");
-    addGroup(D.REEL_UPGRADES, snap.reelLv, "reel", "REEL", "#ffe178");
+    addGroup(D.SONAR_UPGRADES, snap.sonarLv, "sonar", "SONAR", ["#4A7894", "#1F8A70", "#2F7EA6"]);
+    addGroup(D.REEL_UPGRADES, snap.reelLv, "reel", "REEL", ["#A8603A", "#C98D1E", "#14587A"]);
     bindBuyHandler(els.shopGrid);
   }
 
@@ -634,7 +638,7 @@
     const rows = [
       { kind: "rod", title: "FISHING ROD (MAX TIER)", list: D.RODS, lv: snap.rodLv, ico: "ico-rod", col: "#f7d165" },
       { kind: "bait", title: "BAIT (HIGHER-FISH RATE)", list: D.BAITS, lv: snap.baitLv, ico: "ico-lure", col: "#9df060" },
-      { kind: "sonar", title: "SONAR LENS", list: D.SONAR_UPGRADES, lv: snap.sonarLv, ico: "ico-star", col: "#7cebf7" },
+      { kind: "sonar", title: "SONAR LENS", list: D.SONAR_UPGRADES, lv: snap.sonarLv, ico: "ico-sonar", col: "#2F7EA6" },
       { kind: "reel", title: "REEL & DRAG", list: D.REEL_UPGRADES, lv: snap.reelLv, ico: "ico-hat", col: "#f5c26b" },
     ];
     rows.forEach((r) => {

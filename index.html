@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tide &amp; Quota — Tackle Box Fishing</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%232e511c' stroke='%23f2c230' stroke-width='2'/%3E%3Cpath d='M9 12 C12 6, 22 6, 23 14 C24 20, 19 25, 16 26 L19 29 L12 27 L10 29 L11 23 C7 20, 7 15, 9 12 Z' fill='%23f2b82e'/%3E%3Ccircle cx='14' cy='13' r='1.5' fill='%231a2414'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Reusable inline SVG icons matching the tackle-box reference -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="coinGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fff4ad" />
+        <stop offset="48%" stop-color="#f2b82e" />
+        <stop offset="100%" stop-color="#b87610" />
+      </linearGradient>
+      <linearGradient id="fishGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffe88c" />
+        <stop offset="52%" stop-color="#d49622" />
+        <stop offset="100%" stop-color="#7c4e0c" />
+      </linearGradient>
+      <symbol id="ico-coins" viewBox="0 0 36 36">
+        <ellipse cx="18" cy="28" rx="12" ry="5" fill="#7c4a06" stroke="#3c2202" stroke-width="1.4" />
+        <ellipse cx="18" cy="25.5" rx="12" ry="4.5" fill="url(#coinGrad)" stroke="#613903" stroke-width="1.2" />
+        <ellipse cx="18" cy="22" rx="12" ry="5" fill="#8b5508" stroke="#3c2202" stroke-width="1.3" />
+        <ellipse cx="18" cy="19.5" rx="12" ry="4.5" fill="url(#coinGrad)" stroke="#613903" stroke-width="1.2" />
+        <ellipse cx="18" cy="16" rx="12" ry="5" fill="#8b5508" stroke="#3c2202" stroke-width="1.3" />
+        <ellipse cx="18" cy="13.5" rx="12" ry="4.5" fill="url(#coinGrad)" stroke="#613903" stroke-width="1.2" />
+        <ellipse cx="18" cy="10" rx="12" ry="5" fill="#8b5508" stroke="#3c2202" stroke-width="1.3" />
+        <ellipse cx="18" cy="8" rx="12" ry="4.5" fill="url(#coinGrad)" stroke="#613903" stroke-width="1.2" />
+        <ellipse cx="18" cy="8" rx="7.5" ry="2.6" fill="none" stroke="#a6680c" stroke-width="1.2" />
+      </symbol>
+      <symbol id="ico-goldfish" viewBox="0 0 36 36">
+        <path d="M9 12 C12 4, 24 4, 26 14 C27 22, 22 28, 17 30 L21 34 L12 31 L10 34 L11 27 C6 23, 6 16, 9 12 Z" fill="url(#fishGrad)" stroke="#4f2f04" stroke-width="1.6" stroke-linejoin="round" />
+        <circle cx="15" cy="13" r="1.8" fill="#2a1903" />
+        <circle cx="14.5" cy="12.5" r="0.6" fill="#fff9d6" />
+        <path d="M12 18 C16 20, 20 19, 23 16" fill="none" stroke="#7d4f0a" stroke-width="1.3" stroke-linecap="round" />
+      </symbol>
+      <symbol id="ico-lure" viewBox="0 0 40 24">
+        <path d="M4 11 C8 4, 20 4, 30 13 C23 16, 13 17, 4 11 Z" fill="currentColor" stroke="#1e3612" stroke-width="1.6" />
+        <circle cx="11" cy="10" r="2.2" fill="#1e3612" />
+        <path d="M29 14 L34 19 M34 19 C36 17, 36 14, 33 14 M34 19 C31 20, 29 18, 30 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        <circle cx="3" cy="11" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6" />
+      </symbol>
+      <symbol id="ico-rod" viewBox="0 0 40 24">
+        <path d="M36 20 L10 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        <path d="M10 6 C4 9, 4 14, 9 15 C13 16, 12 20, 8 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        <circle cx="29" cy="16.5" r="3" fill="currentColor" />
+      </symbol>
+      <symbol id="ico-hat" viewBox="0 0 40 24">
+        <path d="M11 14 L13 6 C14 4, 26 4, 27 6 L29 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+        <path d="M4 16 C12 13, 28 13, 36 16 C28 19, 12 19, 4 16 Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" />
+        <path d="M12 11 L28 11" stroke="#2c4420" stroke-width="2" />
+      </symbol>
+      <symbol id="ico-box" viewBox="0 0 36 26">
+        <rect x="4" y="8" width="28" height="15" rx="2.5" fill="currentColor" />
+        <path d="M13 8 V5 C13 3.8, 14 3, 15.2 3 H20.8 C22 3, 23 3.8, 23 5 V8" fill="none" stroke="currentColor" stroke-width="2.4" />
+        <rect x="4" y="13" width="28" height="2" fill="#2c4420" opacity="0.45" />
+        <rect x="15" y="12" width="6" height="4" rx="1" fill="#2c4420" opacity="0.65" />
+      </symbol>
+      <symbol id="ico-star" viewBox="0 0 32 32">
+        <path d="M16 3 L19.8 11.2 L28.8 12.2 L22.2 18.4 L24 27.3 L16 22.9 L8 27.3 L9.8 18.4 L3.2 12.2 L12.2 11.2 Z" fill="currentColor" stroke="#1e3612" stroke-width="1.2" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="ico-close" viewBox="0 0 24 24">
+        <path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+      </symbol>
+      <symbol id="ico-help" viewBox="0 0 24 24">
+        <text x="12" y="18" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="700" font-size="18" fill="currentColor">?</text>
+      </symbol>
+      <symbol id="ico-sound" viewBox="0 0 24 24">
+        <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z" fill="currentColor" />
+        <path d="M16 9 C17.8 10.6, 17.8 13.4, 16 15 M18.8 6.5 C21.8 9.5, 21.8 14.5, 18.8 17.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+      </symbol>
+      <symbol id="ico-mute" viewBox="0 0 24 24">
+        <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z" fill="currentColor" opacity="0.65" />
+        <path d="M16 9 L21 15 M21 9 L16 15" stroke="#b93e2e" stroke-width="2.6" stroke-linecap="round" />
+      </symbol>
+      <symbol id="ico-pause" viewBox="0 0 24 24">
+        <rect x="6" y="5" width="4.5" height="14" rx="1.5" fill="currentColor" />
+        <rect x="13.5" y="5" width="4.5" height="14" rx="1.5" fill="currentColor" />
+      </symbol>
+      <symbol id="ico-prev" viewBox="0 0 24 28">
+        <path d="M19 3 L4 14 L19 25 Z" fill="#2c2e2b" stroke="#0f110f" stroke-width="2" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="ico-next" viewBox="0 0 24 28">
+        <path d="M5 3 L20 14 L5 25 Z" fill="#2c2e2b" stroke="#0f110f" stroke-width="2" stroke-linejoin="round" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="game-root">
+    <canvas id="game-canvas" aria-label="Tide and Quota fishing game canvas"></canvas>
+
+    <!-- Top Glossy HUD (Modeled after Reference Top Bar) -->
+    <header id="hud-top" class="hidden">
+      <div class="hud-left">
+        <div class="day-meter-wrap" title="Day number and progress toward today's quota">
+          <div class="gold-medallion">
+            <span id="hud-day">1</span>
+          </div>
+          <div class="aqua-pill quota-pill">
+            <div class="quota-fill carry" id="hud-quota-carry"></div>
+            <div class="quota-fill earned" id="hud-quota-earned"></div>
+            <span class="pill-text" id="hud-quota-text">0 / 110 cr</span>
+          </div>
+          <div id="hud-carry-note" class="carry-tag hidden">+0 carry</div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="res-pill-wrap" title="Credits wallet (click + to open Tackle Shop)">
+          <svg class="res-icon coins"><use href="#ico-coins" /></svg>
+          <div class="aqua-pill res-pill">
+            <span id="hud-wallet" class="pill-num">0</span>
+            <button id="btn-shop" class="plus-btn" type="button" aria-label="Open Tackle Shop">+</button>
+          </div>
+        </div>
+
+        <div class="res-pill-wrap casts-pill-wrap" title="Casts left before the day ends (click + to open Fish Index)">
+          <svg class="res-icon fish"><use href="#ico-goldfish" /></svg>
+          <div class="casts-stack">
+            <div class="aqua-pill res-pill casts-pill">
+              <span class="pill-mini-lbl">CASTS</span>
+              <span id="hud-casts-text" class="pill-num">8/8</span>
+              <button id="btn-log" class="plus-btn" type="button" aria-label="Open Fish Index">+</button>
+            </div>
+            <div id="hud-casts-pips" class="cast-pips-row" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="gear-pill" title="Fishing Rod Level">
+          <svg class="mini-ico"><use href="#ico-rod" /></svg>
+          <span id="hud-rod-lv">Lv.1</span>
+        </div>
+        <div class="gear-pill bait" title="Bait Level">
+          <svg class="mini-ico"><use href="#ico-lure" /></svg>
+          <span id="hud-bait-lv">Lv.1</span>
+        </div>
+        <button id="btn-boss-hud" class="boss-hud-btn hidden" type="button" title="Fight Octo Kraken Boss!">BOSS</button>
+        <button id="btn-mute" class="round-btn" type="button" title="Toggle Audio">
+          <svg id="ico-mute-svg"><use href="#ico-sound" /></svg>
+        </button>
+        <button id="btn-help" class="round-btn" type="button" title="How to Play">
+          <svg><use href="#ico-help" /></svg>
+        </button>
+        <button id="btn-pause" class="round-btn" type="button" title="Pause (Esc)">
+          <svg><use href="#ico-pause" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Floating Conditions Pills -->
+    <div id="conditions-bar" class="hidden">
+      <div class="cond-pill"><span class="cond-lbl">WIND</span><strong id="cond-wind">--</strong></div>
+      <div class="cond-pill"><span class="cond-lbl">CURRENT</span><strong id="cond-current">--</strong></div>
+      <div class="cond-pill"><span class="cond-lbl">MAX TIER</span><strong id="cond-tier">T1</strong></div>
+      <div class="cond-pill lock-strip">
+        <span id="lock-aim" class="lock-dot">AIM</span>
+        <span id="lock-depth" class="lock-dot">DEPTH</span>
+        <span id="lock-lure" class="lock-dot">LURE</span>
+      </div>
+      <div id="cond-streak" class="cond-pill streak hidden">
+        <span class="cond-lbl">STREAK</span><strong id="cond-streak-val">x0</strong>
+      </div>
+    </div>
+
+    <!-- Bottom Tackle-Tray Adjustment Deck (Setup / Charging) -->
+    <footer id="adjust-deck" class="hidden">
+      <div class="tray-slot">
+        <div class="slot-head">
+          <span>AIM <kbd>A</kbd>/<kbd>D</kbd></span>
+          <strong id="val-aim">30%</strong>
+        </div>
+        <input id="slider-aim" class="tb-slider" type="range" min="14" max="45" step="0.5" value="30" />
+      </div>
+
+      <div class="tray-slot">
+        <div class="slot-head">
+          <span>DEPTH <kbd>W</kbd>/<kbd>S</kbd></span>
+          <strong id="val-depth">8.0m</strong>
+        </div>
+        <input id="slider-depth" class="tb-slider depth" type="range" min="2" max="16" step="0.5" value="8" />
+      </div>
+
+      <div class="tray-slot lure-slot">
+        <div class="slot-head">
+          <span>LURE <kbd>1</kbd>-<kbd>3</kbd></span>
+          <strong id="val-lure">Steady Drift</strong>
+        </div>
+        <div class="lure-group" role="group" aria-label="Lure Action">
+          <button type="button" class="lure-btn" data-lure="slow">Slow</button>
+          <button type="button" class="lure-btn active" data-lure="drift">Drift</button>
+          <button type="button" class="lure-btn" data-lure="twitch">Twitch</button>
+        </div>
+      </div>
+
+      <div class="tray-slot cast-slot">
+        <button id="btn-cast" class="lime-btn cast-btn" type="button">
+          <span id="cast-btn-main">HOLD TO CAST</span>
+          <span id="cast-btn-sub">SPACE OR HOLD CLICK</span>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Live Fight Tray (Reeling) -->
+    <footer id="fight-deck" class="hidden">
+      <div class="fight-info">
+        <kbd>HOLD SPACE</kbd> <span>or click to lift green bar</span>
+      </div>
+      <div class="fight-drag">
+        <span class="drag-lbl">DRAG <kbd>Q</kbd>/<kbd>E</kbd></span>
+        <div id="drag-buttons" class="drag-pips" role="group" aria-label="Drag level">
+          <button type="button" class="drag-pip" data-drag="1">1</button>
+          <button type="button" class="drag-pip" data-drag="2">2</button>
+          <button type="button" class="drag-pip active" data-drag="3">3</button>
+          <button type="button" class="drag-pip" data-drag="4">4</button>
+          <button type="button" class="drag-pip" data-drag="5">5</button>
+        </div>
+        <span id="fight-state-pill" class="state-pill">CRUISING</span>
+      </div>
+    </footer>
+
+    <!-- Boss Battle HUD & Slim Controls Strip -->
+    <div id="boss-hud" class="hidden">
+      <div class="boss-bar-wrap">
+        <div class="boss-name-row">
+          <span class="boss-title">OCTO KRAKEN</span>
+          <span id="boss-phase-pill" class="boss-phase-pill">PHASE 1</span>
+          <span id="boss-hp-text" class="boss-hp-text">50 / 50</span>
+        </div>
+        <div class="boss-hp-track">
+          <div id="boss-hp-fill" class="boss-hp-fill"></div>
+        </div>
+      </div>
+      <div class="player-hp-wrap" title="Your Boat Health">
+        <span class="hp-lbl">HP</span>
+        <div id="boss-player-hearts" class="heart-row"></div>
+        <span id="boss-player-hp-text" class="hp-num">5/5</span>
+      </div>
+    </div>
+
+    <footer id="boss-deck" class="hidden">
+      <div class="fight-info">
+        <kbd>A</kbd>/<kbd>D</kbd> <span>Move boat &amp; dodge splashes</span>
+        <span class="boss-sep">•</span>
+        <span class="disabled-hint">W/S disabled</span>
+      </div>
+      <div class="fight-drag">
+        <kbd>HOLD SPACE</kbd> / <kbd>CLICK</kbd> <span>Fire water gun</span>
+        <span id="boss-timer" class="state-pill">0.0s</span>
+      </div>
+    </footer>
+
+    <!-- Toast Banner -->
+    <div id="phase-banner" class="hidden"></div>
+
+    <!-- Non-blocking Mini Toast for Repeat Catches (Already in Fish Index) -->
+    <div id="catch-toast" class="catch-toast hidden" role="status" aria-live="polite">
+      <div id="toast-sprite" class="toast-sprite"></div>
+      <div class="toast-info">
+        <div class="toast-top">
+          <strong id="toast-name">Harbor Minnow</strong>
+          <span id="toast-record" class="mini-badge hidden">RECORD!</span>
+        </div>
+        <div id="toast-meta" class="toast-meta">1.20 kg • Align 85%</div>
+      </div>
+      <div id="toast-earned" class="toast-earned">+34 cr</div>
+    </div>
+
+    <!-- Title Screen Overlay (Tackle-Box Card on Live Ocean) -->
+    <section id="overlay-title" class="overlay">
+      <div class="tackle-dialog title-box">
+        <div class="tackle-lid-deco">
+          <div class="gold-medallion lg"><span>★</span></div>
+          <span class="lid-tag">DOCK SHIFT EDITION</span>
+        </div>
+        <div class="tackle-body">
+          <div class="tray-inset title-inset">
+            <h1 class="game-title">TIDE &amp; QUOTA</h1>
+            <p class="title-sub">Dial in wind aim, sonar depth, and lure action. Balance line drag to land trophy catches and beat every day's quota!</p>
+            <div id="title-parade" class="sprite-parade" aria-hidden="true"></div>
+            <div class="cast-limit-bar">
+              <span class="cast-limit-lbl">Casts per Day</span>
+              <div class="cast-limit-btns" role="group" aria-label="Casts per day">
+                <button type="button" class="cast-limit-btn" data-casts="5">5</button>
+                <button type="button" class="cast-limit-btn active" data-casts="8">8</button>
+                <button type="button" class="cast-limit-btn" data-casts="10">10</button>
+                <button type="button" class="cast-limit-btn" data-casts="12">12</button>
+                <button type="button" class="cast-limit-btn" data-casts="15">15</button>
+              </div>
+            </div>
+            <div class="title-actions">
+              <button id="btn-play" class="lime-btn big" type="button">NEW VOYAGE</button>
+              <button id="btn-continue" class="aqua-btn big hidden" type="button">CONTINUE DAY 1</button>
+            </div>
+            <div class="title-keys">
+              <span><kbd>A/D</kbd> Aim</span>
+              <span><kbd>W/S</kbd> Depth</span>
+              <span><kbd>1-3</kbd> Lure</span>
+              <span><kbd>SPACE</kbd> Cast / Hook / Reel</span>
+              <span><kbd>Q/E</kbd> Drag</span>
+            </div>
+          </div>
+        </div>
+        <div class="tackle-latches" aria-hidden="true">
+          <span class="latch"></span>
+          <span class="latch-center"></span>
+          <span class="latch"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Tackle Box Modal (Shop + Upgrades + Fish Log Tabs!) -->
+    <section id="overlay-shop" class="overlay wood-bg hidden">
+      <div class="shop-shell">
+        <!-- Floating Top Row Matching Reference -->
+        <div class="box-topbar">
+          <div class="day-meter-wrap">
+            <div class="gold-medallion"><span id="shop-day">1</span></div>
+            <div class="aqua-pill quota-pill compact">
+              <div class="quota-fill carry" id="shop-quota-carry"></div>
+              <div class="quota-fill earned" id="shop-quota-earned"></div>
+              <span class="pill-text" id="shop-quota-text">0 / 110</span>
+            </div>
+          </div>
+
+          <div class="res-pill-wrap">
+            <svg class="res-icon coins"><use href="#ico-coins" /></svg>
+            <div class="aqua-pill res-pill wide">
+              <span id="shop-wallet" class="pill-num">0</span>
+              <span class="pill-tag">cr</span>
+            </div>
+          </div>
+
+          <div class="res-pill-wrap">
+            <svg class="res-icon fish"><use href="#ico-goldfish" /></svg>
+            <div class="aqua-pill res-pill wide">
+              <span id="shop-log-count" class="pill-num">0/12</span>
+            </div>
+          </div>
+
+          <div class="box-corner-btns">
+            <button id="btn-close-shop" class="round-btn lg" type="button" title="Close (Esc)">
+              <svg><use href="#ico-close" /></svg>
+            </button>
+            <button id="btn-shop-help" class="round-btn lg" type="button" title="How to Play">
+              <svg><use href="#ico-help" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Open Tackle Box Lid with 5 Icon Tabs -->
+        <div class="tackle-lid-tabs" role="tablist" aria-label="Tackle Box Tabs">
+          <button type="button" class="lid-tab active" data-tab="bait" title="Bait Upgrades">
+            <svg><use href="#ico-lure" /></svg>
+          </button>
+          <button type="button" class="lid-tab" data-tab="rod" title="Fishing Rod Upgrades">
+            <svg><use href="#ico-rod" /></svg>
+          </button>
+          <button type="button" class="lid-tab" data-tab="gear" title="Sonar &amp; Reel Gear">
+            <svg><use href="#ico-hat" /></svg>
+          </button>
+          <button type="button" class="lid-tab" data-tab="all" title="Quick Upgrade Overview">
+            <svg><use href="#ico-box" /></svg>
+          </button>
+          <button type="button" class="lid-tab" data-tab="log" title="Fish Log Collection">
+            <svg><use href="#ico-star" /></svg>
+          </button>
+        </div>
+
+        <div class="tackle-hinges" aria-hidden="true">
+          <span class="hinge"></span>
+          <span class="hinge"></span>
+        </div>
+
+        <!-- Side Navigation Arrows (Cycle Tabs!) -->
+        <button id="btn-tab-prev" class="side-arrow left" type="button" aria-label="Previous tab">
+          <svg><use href="#ico-prev" /></svg>
+        </button>
+        <button id="btn-tab-next" class="side-arrow right" type="button" aria-label="Next tab">
+          <svg><use href="#ico-next" /></svg>
+        </button>
+
+        <!-- Molded Forest-Green Compartment Tray -->
+        <div class="tackle-body main-tray">
+          <div class="tray-head-bar">
+            <h2 id="shop-tab-title">BAIT BOX — HIGHER FISH RATES</h2>
+            <span id="shop-tab-sub">Upgrade bait to shift catch odds toward top fish inside your current tier</span>
+          </div>
+
+          <div id="index-toolbar" class="index-toolbar hidden">
+            <div class="index-stats">
+              <div class="index-progress-wrap">
+                <span id="index-progress-label">0 / 12 Discovered</span>
+                <div class="odds-track index-track"><div id="index-progress-fill" class="odds-fill"></div></div>
+              </div>
+              <div class="index-prize-pill">
+                <svg class="index-coin"><use href="#ico-coins" /></svg>
+                <span id="index-prizes-text">Prizes: 0 / 0 cr</span>
+              </div>
+            </div>
+            <div id="index-filters" class="index-filters" role="group" aria-label="Filter fish by tier">
+              <button type="button" class="tier-filter-btn active" data-tier="all">All</button>
+              <button type="button" class="tier-filter-btn" data-tier="1">T1</button>
+              <button type="button" class="tier-filter-btn" data-tier="2">T2</button>
+              <button type="button" class="tier-filter-btn" data-tier="3">T3</button>
+              <button type="button" class="tier-filter-btn" data-tier="4">T4</button>
+              <button type="button" class="tier-filter-btn" data-tier="5">T5</button>
+            </div>
+          </div>
+
+          <div id="shop-grid" class="tackle-grid"></div>
+
+          <div id="shop-boss-callout" class="boss-callout hidden">
+            <div class="boss-callout-text">
+              <strong>ALL UPGRADES MAXED!</strong>
+              <span>The Octo Kraken has surfaced — arm your water gun and take it down!</span>
+            </div>
+            <button id="btn-shop-boss" class="danger-btn" type="button">FIGHT BOSS</button>
+          </div>
+
+          <div id="odds-panel" class="odds-strip">
+            <div class="odds-head">
+              <span id="odds-title">TIER 1 CATCH RATES</span>
+              <span id="odds-sub">Hover a bait card to preview odds</span>
+            </div>
+            <div id="odds-bars" class="odds-bars"></div>
+          </div>
+        </div>
+
+        <div class="tackle-latches" aria-hidden="true">
+          <span class="latch"></span>
+          <span class="latch-center"></span>
+          <span class="latch"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catch Reveal Card -->
+    <section id="overlay-catch" class="overlay wood-bg hidden">
+      <div class="tackle-dialog catch-box">
+        <button id="btn-catch-close" class="round-btn floating-close" type="button" title="Next Cast">
+          <svg><use href="#ico-close" /></svg>
+        </button>
+        <div class="tackle-body">
+          <div class="tray-inset catch-inset">
+            <div id="catch-badges" class="catch-badges"></div>
+            <div class="catch-stage">
+              <div id="catch-aura" class="catch-aura"></div>
+              <div id="catch-sprite" class="catch-sprite"></div>
+            </div>
+            <div id="catch-tier" class="tier-pill">COMMON</div>
+            <h2 id="catch-name" class="card-title">Harbor Minnow</h2>
+            <div id="catch-weight" class="catch-meta">1.20 kg • Alignment 86%</div>
+
+            <div id="catch-breakdown" class="bd-grid"></div>
+
+            <div id="catch-prize-row" class="first-prize-strip hidden">
+              <svg class="reward-coins"><use href="#ico-coins" /></svg>
+              <span>FIRST-CATCH INDEX PRIZE</span>
+              <strong id="catch-prize-val">+25 cr</strong>
+            </div>
+
+            <div class="reward-strip">
+              <svg class="reward-coins"><use href="#ico-coins" /></svg>
+              <span class="reward-lbl">TOTAL EARNED</span>
+              <strong id="catch-earned" class="reward-val">+32 cr</strong>
+            </div>
+
+            <div class="modal-actions">
+              <button id="btn-next-cast" class="lime-btn" type="button">NEXT CAST [SPACE]</button>
+              <button id="btn-catch-shop" class="aqua-btn" type="button">FISH INDEX</button>
+            </div>
+          </div>
+        </div>
+        <div class="tackle-latches" aria-hidden="true">
+          <span class="latch"></span>
+          <span class="latch-center"></span>
+          <span class="latch"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- End of Day Summary / Game Over -->
+    <section id="overlay-dayend" class="overlay wood-bg hidden">
+      <div class="tackle-dialog dayend-box">
+        <div class="tackle-body">
+          <div class="tray-inset">
+            <div id="dayend-kicker" class="tier-pill">DAY 1 COMPLETE</div>
+            <h2 id="dayend-title" class="card-title">QUOTA CLEARED!</h2>
+            <div id="dayend-stats" class="summary-rows"></div>
+            <div id="dayend-next-note" class="next-note"></div>
+            <div class="modal-actions">
+              <button id="btn-dayend-shop" class="aqua-btn" type="button">OPEN TACKLE BOX</button>
+              <button id="btn-dayend-next" class="lime-btn" type="button">START DAY 2</button>
+              <button id="btn-dayend-retry" class="lime-btn hidden" type="button">TRY AGAIN</button>
+            </div>
+          </div>
+        </div>
+        <div class="tackle-latches" aria-hidden="true">
+          <span class="latch"></span>
+          <span class="latch-center"></span>
+          <span class="latch"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Boss Battle Result Modal (Victory / Defeat) -->
+    <section id="overlay-boss-result" class="overlay wood-bg hidden">
+      <div class="tackle-dialog dayend-box">
+        <div class="tackle-body">
+          <div class="tray-inset">
+            <div id="boss-res-kicker" class="tier-pill">VICTORY</div>
+            <h2 id="boss-res-title" class="card-title">OCTO KRAKEN DEFEATED!</h2>
+            <div id="boss-res-stats" class="summary-rows"></div>
+            <div id="boss-res-note" class="next-note"></div>
+            <div class="modal-actions">
+              <button id="btn-boss-retry" class="danger-btn" type="button">REMATCH BOSS</button>
+              <button id="btn-boss-return" class="lime-btn" type="button">BACK TO FISHING</button>
+            </div>
+          </div>
+        </div>
+        <div class="tackle-latches" aria-hidden="true">
+          <span class="latch"></span>
+          <span class="latch-center"></span>
+          <span class="latch"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause Modal -->
+    <section id="overlay-pause" class="overlay wood-bg hidden">
+      <div class="tackle-dialog pause-box">
+        <button id="btn-resume-x" class="round-btn floating-close" type="button" title="Resume">
+          <svg><use href="#ico-close" /></svg>
+        </button>
+        <div class="tackle-body">
+          <div class="tray-inset">
+            <h2 class="card-title">PAUSED</h2>
+            <p class="modal-sub">Take a breather on the dock, adjust casts per day, or tweak your gear.</p>
+            <div class="cast-limit-bar compact">
+              <span class="cast-limit-lbl">Casts / Day</span>
+              <div class="cast-limit-btns" role="group" aria-label="Casts per day">
+                <button type="button" class="cast-limit-btn" data-casts="5">5</button>
+                <button type="button" class="cast-limit-btn active" data-casts="8">8</button>
+                <button type="button" class="cast-limit-btn" data-casts="10">10</button>
+                <button type="button" class="cast-limit-btn" data-casts="12">12</button>
+                <button type="button" class="cast-limit-btn" data-casts="15">15</button>
+              </div>
+            </div>
+            <div class="modal-actions stack">
+              <button id="btn-resume" class="lime-btn" type="button">RESUME FISHING</button>
+              <button id="btn-pause-shop" class="aqua-btn" type="button">OPEN TACKLE BOX</button>
+              <button id="btn-end-day-early" class="sage-btn" type="button">END DAY EARLY</button>
+              <button id="btn-restart" class="danger-btn" type="button">NEW VOYAGE</button>
+            </div>
+          </div>
+        </div>
+        <div class="tackle-latches" aria-hidden="true">
+          <span class="latch"></span>
+          <span class="latch-center"></span>
+          <span class="latch"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Help Modal (?) -->
+    <section id="overlay-help" class="overlay wood-bg hidden">
+      <div class="tackle-dialog help-box">
+        <button id="btn-close-help" class="round-btn floating-close" type="button" title="Close">
+          <svg><use href="#ico-close" /></svg>
+        </button>
+        <div class="tackle-body">
+          <div class="tray-inset">
+            <h2 class="card-title">FIELD GUIDE</h2>
+            <div class="help-list">
+              <div class="help-row"><strong>1. Aim + Wind</strong><span>Use <kbd>A</kbd>/<kbd>D</kbd> (or drag water) to aim upwind so the bobber drops inside the golden Target ring.</span></div>
+              <div class="help-row"><strong>2. Depth</strong><span>Use <kbd>W</kbd>/<kbd>S</kbd> or scroll wheel to match the pulsing green underwater sonar band.</span></div>
+              <div class="help-row"><strong>3. Lure Action</strong><span>Press <kbd>1</kbd> Slow (Calm), <kbd>2</kbd> Drift (Moderate), or <kbd>3</kbd> Twitch (Rapid) to match the current.</span></div>
+              <div class="help-row"><strong>4. Cast Power</strong><span>Hold <kbd>SPACE</kbd> / click and release inside the golden zone above the boat.</span></div>
+              <div class="help-row"><strong>5. Hook &amp; Reel</strong><span>Hit <kbd>SPACE</kbd> on <strong>!</strong>, lift the green bar to track the fish, and lower Drag (<kbd>Q</kbd>/<kbd>E</kbd>) during red surges!</span></div>
+              <div class="help-row"><strong>Upgrades &amp; Quota</strong><span>Higher Rods unlock higher fish tiers. Higher Bait raises top-fish odds in your current tier. Extra credits above quota carry forward to the next day!</span></div>
+            </div>
+            <div class="modal-actions">
+              <button id="btn-help-ok" class="lime-btn" type="button">GOT IT</button>
+            </div>
+          </div>
+        </div>
+        <div class="tackle-latches" aria-hidden="true">
+          <span class="latch"></span>
+          <span class="latch-center"></span>
+          <span class="latch"></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="src/data.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/engine.js"></script>
+  <script src="src/boss.js"></script>
+  <script src="src/ui.js"></script>
+</body>
+</html>

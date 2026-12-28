@@ -1437,10 +1437,10 @@
         streakMult,
       };
 
-      if (!this.dayBestCatch || totalEarned > this.dayBestCatch.earned) {
+      if (!this.dayBestCatch || weight > this.dayBestCatch.weight || (weight === this.dayBestCatch.weight && totalEarned > this.dayBestCatch.earned)) {
         this.dayBestCatch = { name: fish.name, weight, earned: totalEarned };
       }
-      if (!this.persistent.bestCatch || totalEarned > this.persistent.bestCatch.earned) {
+      if (!this.persistent.bestCatch || weight > this.persistent.bestCatch.weight || (weight === this.persistent.bestCatch.weight && totalEarned > this.persistent.bestCatch.earned)) {
         this.persistent.bestCatch = { name: fish.name, weight, earned: totalEarned };
       }
 

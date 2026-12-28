@@ -365,7 +365,7 @@
       this.wallet += prize;
       this.todayEarned += prize;
       this.persistent.bossDefeated = true;
-      if (!this.persistent.bestBossTime || clearTime < this.persistent.bestBossTime) {
+      if (this.persistent.bestBossTime == null || clearTime < this.persistent.bestBossTime) {
         this.persistent.bestBossTime = clearTime;
         isBestTime = true;
       }
@@ -381,7 +381,7 @@
       hitsTaken: b.hitsTaken,
       prize,
       isBestTime,
-      bestBossTime: this.persistent.bestBossTime || null,
+      bestBossTime: this.persistent.bestBossTime ?? null,
     };
     this.state = "BOSS_RESULT";
     this.savePersistent();

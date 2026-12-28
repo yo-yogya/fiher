@@ -937,7 +937,8 @@
       els.bossResKicker.style.background = "#355E3B";
       els.bossResKicker.style.color = "#F2E3BC";
       els.bossResTitle.textContent = "OCTO KRAKEN DEFEATED";
-      els.bossResNote.textContent = `Prize +${res.prize} cr added to your wallet. Best clear: ${res.bestBossTime.toFixed(1)}s.`;
+      const bestTime = res.bestBossTime ?? res.clearTime;
+      els.bossResNote.textContent = `Prize +${res.prize} cr added to your wallet. Best clear: ${bestTime.toFixed(1)}s.`;
     } else {
       els.bossResKicker.textContent = "BOAT FLOODED";
       els.bossResKicker.style.background = "#C43522";

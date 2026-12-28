@@ -1819,13 +1819,13 @@
         const pulse = 0.5 + 0.5 * Math.sin(this.time * 4.2);
 
         const gradS = ctx.createLinearGradient(0, bandTop, 0, bandBot);
-        gradS.addColorStop(0, `rgba(73, 224, 178, ${0.06 + pulse * 0.08})`);
-        gradS.addColorStop(0.5, `rgba(73, 224, 178, ${0.22 + pulse * 0.14})`);
-        gradS.addColorStop(1, `rgba(73, 224, 178, ${0.06 + pulse * 0.08})`);
+        gradS.addColorStop(0, `rgba(217, 67, 47, ${0.08 + pulse * 0.08})`);
+        gradS.addColorStop(0.5, `rgba(217, 67, 47, ${0.24 + pulse * 0.14})`);
+        gradS.addColorStop(1, `rgba(217, 67, 47, ${0.08 + pulse * 0.08})`);
         ctx.fillStyle = gradS;
         ctx.fillRect(tx - 64, bandTop, 128, Math.max(14, bandBot - bandTop));
 
-        ctx.strokeStyle = `rgba(116, 245, 200, ${0.42 + pulse * 0.42})`;
+        ctx.strokeStyle = `rgba(235, 86, 66, ${0.52 + pulse * 0.42})`;
         ctx.lineWidth = 2;
         ctx.strokeRect(tx - 64, bandTop, 128, Math.max(14, bandBot - bandTop));
 
@@ -1835,7 +1835,7 @@
         const shIdx = typeof this.targetShadowIdx === "number" ? this.targetShadowIdx : 3;
         if (this.assetsLoaded.shadows) {
           this.drawFishShadow(shIdx, shadowX, shadowY, 58, swimDir < 0, 0.62);
-          ctx.fillStyle = "#9ef7d2";
+          ctx.fillStyle = "#ff8270";
           ctx.beginPath();
           ctx.arc(shadowX + (swimDir < 0 ? -12 : 12), shadowY - 4, 2.5, 0, Math.PI * 2);
           ctx.fill();
@@ -1865,7 +1865,7 @@
         const tip = this.getRodTip(layout);
         const apexY = Math.min(tip.y - 35, wy - 100 - this.aimDist * 65);
 
-        ctx.strokeStyle = lock.aimState === "ok" ? "rgba(116, 245, 178, 0.78)" : "rgba(255, 224, 122, 0.72)";
+        ctx.strokeStyle = lock.aimState === "ok" ? "rgba(235, 80, 60, 0.94)" : "rgba(217, 67, 47, 0.76)";
         ctx.lineWidth = 2;
         ctx.setLineDash([6, 6]);
         ctx.beginPath();
@@ -1904,7 +1904,7 @@
         const ly = depthY + lureBob;
         const baitTopY = ly - 13;
 
-        ctx.strokeStyle = lock.depthState === "ok" ? "rgba(116, 245, 178, 0.85)" : "rgba(255, 232, 160, 0.68)";
+        ctx.strokeStyle = lock.depthState === "ok" ? "rgba(235, 80, 60, 0.95)" : "rgba(217, 67, 47, 0.76)";
         ctx.lineWidth = 2;
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
@@ -1914,7 +1914,7 @@
         ctx.setLineDash([]);
 
         if (lock.depthState === "ok") {
-          ctx.strokeStyle = "rgba(140, 245, 168, 0.85)";
+          ctx.strokeStyle = "rgba(235, 80, 60, 0.92)";
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.arc(Math.round(lx), Math.round(ly), 16, 0, Math.PI * 2);
@@ -1972,17 +1972,17 @@
       if (this.state === "TITLE") {
         const dropX = tip.x + 28;
         const dropY = layout.waterY + Math.sin(this.time * 2.6) * 2;
-        this.drawLine(tip.x, tip.y, dropX, dropY, 10, "#e6eef2");
+        this.drawLine(tip.x, tip.y, dropX, dropY, 10, "#e64833");
         this.drawBobber(dropX, dropY);
       } else if (this.state === "SETUP" || this.state === "CHARGING") {
-        this.drawLine(tip.x, tip.y, tip.x + 6, tip.y + 42, 4, "#e6eef2");
+        this.drawLine(tip.x, tip.y, tip.x + 6, tip.y + 42, 4, "#e64833");
         this.drawBobber(tip.x + 6, tip.y + 42);
       } else if (this.state === "CASTING" && this.castFlight) {
         const f = this.castFlight;
         const u = clamp(f.t, 0, 1);
         const bx = lerp(f.sx, f.ex, u);
         const by = (1 - u) * (1 - u) * f.sy + 2 * (1 - u) * u * f.apex + u * u * f.ey;
-        this.drawLine(tip.x, tip.y, bx, by, 18, "#f0f5f7");
+        this.drawLine(tip.x, tip.y, bx, by, 18, "#e64833");
         this.drawBobber(bx, by);
       } else if (["SINKING", "WAITING", "STRIKE", "MISSED", "REELING"].includes(this.state) && this.bobber) {
         const bx = this.bobber.x + (this.state === "REELING" && this.fight ? (this.fight.mode === "surge" ? Math.sin(this.time * 32) * 8 : Math.sin(this.time * 8) * 3) : 0);
@@ -1991,8 +1991,8 @@
 
         if (this.state === "REELING") {
           const lineColor = this.fight
-            ? lerpColor([232, 245, 250], [255, 86, 68], this.fight.tension)
-            : "#e6eef2";
+            ? lerpColor([230, 82, 62], [190, 28, 16], this.fight.tension)
+            : "#e64833";
           this.drawLine(tip.x, tip.y, bx, by - 13, 2, lineColor);
           this.drawBobber(bx, by);
 
@@ -2000,7 +2000,7 @@
             ? lerp(layout.waterY + 34, layout.seabedY - 26, 1 - this.fight.fishPos)
             : this.depthToY(this.hookDepthNow, layout);
 
-          ctx.strokeStyle = "rgba(220, 244, 255, 0.72)";
+          ctx.strokeStyle = "rgba(230, 72, 51, 0.85)";
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.moveTo(bx, by + 13);
@@ -2016,15 +2016,15 @@
           const baitTopY = baitY - 13;
 
           if (baitTopY > by + 1) {
-            this.drawLine(tip.x, tip.y, bx, by, 24, "#e6eef2");
-            ctx.strokeStyle = "rgba(220, 244, 255, 0.72)";
+            this.drawLine(tip.x, tip.y, bx, by, 24, "#e64833");
+            ctx.strokeStyle = "rgba(230, 72, 51, 0.85)";
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(bx, by);
             ctx.lineTo(bx, baitTopY);
             ctx.stroke();
           } else {
-            this.drawLine(tip.x, tip.y, bx, baitTopY, 24, "#e6eef2");
+            this.drawLine(tip.x, tip.y, bx, baitTopY, 24, "#e64833");
           }
 
           this.drawBobber(bx, baitY, 26, 0.95);
@@ -2047,7 +2047,7 @@
         const u = clamp(j.t, 0, 1);
         const fx = lerp(j.sx, j.ex, u);
         const fy = (1 - u) * (1 - u) * j.sy + 2 * (1 - u) * u * j.apex + u * u * j.ey;
-        this.drawLine(tip.x, tip.y, fx, fy, 8, "#fff2a6");
+        this.drawLine(tip.x, tip.y, fx, fy, 8, "#e64833");
         this.drawFishSprite(this.hookedFish.data, fx, fy, 56, false);
       }
     }

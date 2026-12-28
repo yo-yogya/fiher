@@ -63,11 +63,11 @@ html, body {
 
 kbd {
   display: inline-block;
-  padding: 0 6px;
+  padding: 1px 8px;
   font-family: var(--font-px);
   font-weight: 700;
-  font-size: 13px;
-  line-height: 1.45;
+  font-size: 15px;
+  line-height: 1.35;
   background: var(--paper);
   color: var(--ink);
   border: 2px solid var(--ink);
@@ -396,13 +396,20 @@ input:focus-visible,
   background: var(--paper);
 }
 
+.title-keys-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 2px solid var(--paper-line);
+}
+
 .title-keys {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 14px;
-  padding-top: 12px;
-  border-top: 2px solid var(--paper-line);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--ink);
 }
@@ -411,6 +418,23 @@ input:focus-visible,
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+
+.first-cast-hint {
+  position: absolute;
+  top: 106px;
+  left: 16px;
+  z-index: 10;
+  max-width: min(500px, calc(100vw - 32px));
+  padding: 6px 12px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 0 var(--u) 0 var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  pointer-events: none;
 }
 
 .sprite-parade {

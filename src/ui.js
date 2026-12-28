@@ -45,6 +45,7 @@
     fightStatePill: $("fight-state-pill"),
 
     phaseBanner: $("phase-banner"),
+    firstCastHint: $("first-cast-hint"),
 
     overlayTitle: $("overlay-title"),
     titleActions: $("title-actions"),
@@ -54,6 +55,7 @@
     titleCastHome: $("title-cast-home"),
     titleCastWrap: $("title-cast-wrap"),
     titleParade: $("title-parade"),
+    btnTitleHelp: $("btn-title-help"),
     btnPlay: $("btn-play"),
     btnContinue: $("btn-continue"),
     btnConfirmNew: $("btn-confirm-new"),
@@ -384,6 +386,35 @@
       } else {
         els.fightStatePill.textContent = "CRUISING";
       }
+    }
+
+    const isFirstCast = snap.day === 1 && snap.castsLeft === snap.castsMax && !isTitle && !isBoss && !["PAUSED", "DAYEND", "GAMEOVER", "CATCH_VIEW"].includes(snap.state);
+    if (isFirstCast) {
+      let msg = "";
+      if (snap.state === "SETUP") {
+        if (snap.lock.aimState !== "ok") msg = "First cast: press A / D to aim the dashed drop into the yellow ring.";
+        else if (snap.lock.depthState !== "ok") msg = "First cast: press W / S to move your bobber into the sonar box.";
+        else if (snap.lock.lureState !== "ok") msg = "First cast: press 1, 2, or 3 to match the current.";
+        else msg = "First cast: hold SPACE (or Cast) and release inside the gold zone.";
+      } else if (snap.state === "CHARGING") {
+        msg = "Release SPACE when the marker crosses the gold zone.";
+      } else if (snap.state === "SINKING" || snap.state === "WAITING") {
+        msg = "Wait for the bite mark (!) above the line.";
+      } else if (snap.state === "STRIKE") {
+        msg = "Bite! Tap SPACE or click right now to set the hook.";
+      } else if (snap.state === "REELING") {
+        msg = snap.fightMode === "surge"
+          ? "Surge! Press Q to lower drag so the line stays intact."
+          : "Hold SPACE to keep the green bar on the fish. Use Q / E for drag.";
+      }
+      if (msg) {
+        els.firstCastHint.textContent = msg;
+        els.firstCastHint.classList.remove("hidden");
+      } else {
+        els.firstCastHint.classList.add("hidden");
+      }
+    } else {
+      els.firstCastHint.classList.add("hidden");
     }
 
     if (!els.overlayShop.classList.contains("hidden")) {
@@ -820,6 +851,8 @@
     els.overlayHelp.classList.add("hidden");
     if (helpReturnTo === "shop") {
       els.overlayShop.classList.remove("hidden");
+    } else if (helpReturnTo === "title") {
+      els.btnTitleHelp.focus();
     } else if (engine.state === "PAUSED" && els.overlayPause.classList.contains("hidden") && els.overlayShop.classList.contains("hidden")) {
       engine.setPaused(false);
     }
@@ -955,7 +988,6 @@
     els.overlayDayEnd.classList.add("hidden");
     els.overlayPause.classList.add("hidden");
     engine.resetRunState(true);
-    showBanner("Match Aim (wind), Depth (sonar), and Lure, then hold SPACE to cast.", 3.2);
   }
 
   els.btnPlay.onclick = () => {
@@ -1054,6 +1086,7 @@
   };
 
   els.btnHelp.onclick = () => openHelp(null);
+  els.btnTitleHelp.onclick = () => openHelp("title");
   els.btnCloseHelp.onclick = closeHelp;
   els.btnHelpOk.onclick = closeHelp;
 

@@ -2142,7 +2142,7 @@
     renderStrikeAlert(layout) {
       const ctx = this.ctx;
       const x = Math.round(this.bobber.x);
-      const y = Math.round(layout.waterY - 52 + Math.sin(this.time * 24) * 3);
+      const y = Math.round(Math.max(132, layout.waterY - 88) + Math.sin(this.time * 24) * 3);
       const frac = clamp(this.strikeTimer / 1.6, 0, 1);
 
       ctx.fillStyle = "#2A1A14";

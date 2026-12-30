@@ -203,7 +203,6 @@
 
   proto.spawnBossPattern = function (layout) {
     const b = this.boss;
-    // Never fire projectiles while preparing or executing a leap slam attack
     if (b.moveState === "LEAP_TELEGRAPH" || b.moveState === "LEAP_ARC") return;
     const playerCx = b.boatX + b.boatW * 0.5;
     const predictedX = clamp(playerCx + b.boatVx * 0.18, 70, layout.w - 70);
@@ -228,7 +227,6 @@
     } else if (p === 2) {
       const m = idx % 2;
       if (m === 0) {
-        // Leaves a clear safe escape lane in center or outside!
         [-255, -118, 118, 255].forEach((off, i) => {
           this.spawnHazard(predictedX + off, "krakenOrb", 1.22 + (i % 2) * 0.08, 125);
         });
@@ -263,7 +261,6 @@
     const nextSide = b.side === "right" ? "left" : "right";
     const destX = nextSide === "right" ? layout.w * 0.78 : layout.w * 0.22;
 
-    // Occasional dramatic leap-slam attack from right<->left with NO projectiles!
     const shouldLeap = b.jumpCooldown <= 0 && Math.random() < (b.phase >= 2 ? 0.52 : 0.45);
     if (shouldLeap) {
       b.moveState = "LEAP_TELEGRAPH";
@@ -502,7 +499,6 @@
     if (b.playerInvuln > 0) b.playerInvuln = Math.max(0, b.playerInvuln - dt);
     if (b.jumpCooldown > 0) b.jumpCooldown = Math.max(0, b.jumpCooldown - dt);
 
-    // Strictly A/D or Left/Right only (W/S disabled!)
     const left = this.keys.has("KeyA") || this.keys.has("ArrowLeft");
     const right = this.keys.has("KeyD") || this.keys.has("ArrowRight");
     const moveDir = (right ? 1 : 0) - (left ? 1 : 0);
@@ -535,7 +531,6 @@
       this.fireWaterGun(layout);
     }
 
-    // Kraken state machine: mostly in water, switching sides Right <-> Left, occasional leap!
     const sideMin = b.side === "right" ? layout.w * 0.64 : layout.w * 0.12;
     const sideMax = b.side === "right" ? layout.w * 0.88 : layout.w * 0.36;
 
@@ -609,7 +604,6 @@
 
       if (!lp.midShotDone && u >= 0.45) {
         lp.midShotDone = true;
-        // No projectiles during leap slam attack!
       }
       if (lp.t >= 1) {
         b.x = lp.ex;
@@ -632,7 +626,6 @@
       }
     }
 
-    // Boss attack scheduler (while in water)
     if (b.pendingWave) {
       b.pendingWave.delay -= dt;
       if (b.pendingWave.delay <= 0) {
@@ -648,7 +641,6 @@
       }
     }
 
-    // Update water-gun shots
     for (let i = b.playerShots.length - 1; i >= 0; i--) {
       const s = b.playerShots[i];
       s.x += s.vx * dt;
@@ -666,7 +658,6 @@
       }
     }
 
-    // Update falling splash hazards
     for (let i = b.hazards.length - 1; i >= 0; i--) {
       const h = b.hazards[i];
       h.t += dt / h.dur;
@@ -742,7 +733,6 @@
     const b = this.boss;
     if (!b) return;
 
-    // Danger target rings on water surface for falling splashes + Leap Slam landing zone!
     if (this.state !== "BOSS_RESULT" && this.state !== "BOSS_PLAYER_DROWNING") {
       if (b.moveState === "LEAP_TELEGRAPH" || b.moveState === "LEAP_ARC") {
         const landX = b.leap ? b.leap.ex : b.pendingDestX;
@@ -792,7 +782,6 @@
       }
     }
 
-    // Draw Kraken-with-Ship Boss using all 5 animated strips (clipped cleanly at waterline when in water!)
     const boatCx = b.boatX + b.boatW * 0.5;
     const krakenFlip = b.x > boatCx;
     if (this.state !== "BOSS_RESULT") {
@@ -818,7 +807,6 @@
       ctx.restore();
     }
 
-    // Emotes clamped cleanly below #boss-hud (hidden on result modal)
     if (this.state !== "BOSS_RESULT") {
       if (this.state === "BOSS_INTRO" || (this.state === "BOSS_FIGHT" && b.moveState === "LEAP_TELEGRAPH")) {
         const ey = Math.max(142, b.y - b.size * 0.56);
@@ -829,7 +817,6 @@
       }
     }
 
-    // Fisherman Boat with Water Gun Sprite (tilts vertical & submerges on defeat!)
     const nz = this.getBossNozzle(layout);
     if (this.assetsLoaded.watergun) {
       if (this.state === "BOSS_PLAYER_DROWNING") {
@@ -861,12 +848,10 @@
     }
 
     if (this.state !== "BOSS_RESULT") {
-      // Water-gun projectiles (bubble_shot)
       for (const s of b.playerShots) {
         this.drawStripFrame("bubbleShot", 8, 8, 4, s.frame, s.x, s.y, 20, false);
       }
 
-      // Boss falling splash projectiles (rotated kraken_orb / biolume_orb)
       for (const h of b.hazards) {
         const u = clamp(h.t, 0, 1);
         const hx = lerp(h.sx, h.tx, u);
@@ -887,7 +872,6 @@
         }
       }
 
-      // Impact burst VFX (ink_cloud / bubble_burst)
       for (const br of b.bursts) {
         if (br.kind === "ink") {
           this.drawStripFrame("inkCloud", 16, 16, 5, br.t * 4.99, br.x, br.y, br.size, false);

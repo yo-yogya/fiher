@@ -108,10 +108,6 @@ input:focus-visible,
   background: rgba(14, 30, 40, 0.56);
 }
 
-/* ===================================================
-   Shared Pixel-Grid Controls (Hard 4px Edges, No Gradients/Blurs)
-   =================================================== */
-
 .buoy-btn,
 .wood-btn,
 .paper-btn,
@@ -264,10 +260,6 @@ input:focus-visible,
   right: 12px;
   z-index: 6;
 }
-
-/* ===================================================
-   Overlays: Working-Dock Sign & Ledger Page
-   =================================================== */
 
 .overlay {
   position: absolute;
@@ -520,10 +512,6 @@ input:focus-visible,
   min-height: 18px;
 }
 
-/* ===================================================
-   Top In-Game HUD (Working-Dock Wood Beam & Enamel Sign)
-   =================================================== */
-
 #hud-top {
   position: absolute;
   top: 0;
@@ -725,10 +713,6 @@ input:focus-visible,
   color: var(--paper);
 }
 
-/* ===================================================
-   Floating Conditions Strip
-   =================================================== */
-
 #conditions-bar {
   position: absolute;
   top: 64px;
@@ -785,10 +769,6 @@ input:focus-visible,
   background: var(--warn-bg);
   color: var(--ink);
 }
-
-/* ===================================================
-   Bottom Dock Deck (Setup / Fight / Boss)
-   =================================================== */
 
 #adjust-deck, #fight-deck, #boss-deck {
   position: absolute;
@@ -1028,7 +1008,6 @@ input:focus-visible,
   color: var(--ink);
 }
 
-/* Phase Banner & Toast */
 #phase-banner {
   position: absolute;
   top: 150px;
@@ -1103,10 +1082,6 @@ input:focus-visible,
   color: var(--paper);
   border: 2px solid var(--ink);
 }
-
-/* ===================================================
-   Ledger Modals (Catch, Day End, Boss Result, Pause, Help)
-   =================================================== */
 
 .ledger-card {
   position: relative;
@@ -1357,10 +1332,6 @@ input:focus-visible,
 .modal-actions.stack {
   flex-direction: column;
 }
-
-/* ===================================================
-   Tackle Box Shop & Fish Index (Ledger + Wood Tabs)
-   =================================================== */
 
 .shop-shell {
   position: relative;
@@ -1807,10 +1778,6 @@ input:focus-visible,
   color: #FFFFFF;
 }
 
-/* ===================================================
-   Boss Battle HUD
-   =================================================== */
-
 .boss-hud-btn {
   font-family: var(--font-px);
   font-weight: 400;
@@ -1977,10 +1944,6 @@ input:focus-visible,
   color: var(--paper-shade);
   text-decoration: line-through;
 }
-
-/* ===================================================
-   Motion Preference & Responsive
-   =================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

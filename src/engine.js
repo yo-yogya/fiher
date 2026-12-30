@@ -160,7 +160,6 @@
         };
         localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
       } catch {
-        // Ignore storage errors in restricted environments
       }
     }
 
@@ -1703,27 +1702,11 @@
       }
       ctx.textBaseline = "alphabetic";
 
-      const curSpeed = this.current ? this.current.speed : 0.7;
       for (const b of this.bubbles) {
         const bx = Math.round(b.x * layout.w);
         const by = Math.round(wy + 16 + b.y * (layout.seabedY - wy - 20));
         ctx.fillStyle = "rgba(180, 240, 255, 0.28)";
         ctx.fillRect(bx, by, b.r, b.r);
-      }
-
-      if (this.state !== "TITLE") {
-        const arrowColor = this.current.id === "rapid" ? "rgba(255,190,110,0.28)" : "rgba(140,235,245,0.22)";
-        ctx.fillStyle = arrowColor;
-        const rows = 3;
-        for (let r = 0; r < rows; r++) {
-          const ay = Math.round(lerp(wy + 45, layout.seabedY - 55, r / (rows - 1)));
-          for (let i = 0; i < 6; i++) {
-            const ax = Math.round((((i * 220 + this.time * 42 * curSpeed) % (layout.w + 80)) - 40));
-            ctx.fillRect(ax, ay, 18, 2);
-            ctx.fillRect(ax + 14, ay - 3, 4, 2);
-            ctx.fillRect(ax + 14, ay + 3, 4, 2);
-          }
-        }
       }
 
       for (const af of this.ambientFish) {

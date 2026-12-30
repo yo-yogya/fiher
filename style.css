@@ -1,22 +1,25 @@
 :root {
   --u: 4px;
-  --ink: #2A1A14;
-  --wood-dark: #5A3324;
-  --wood-mid: #7D442B;
-  --wood-light: #A8603A;
-  --paper: #F2E3BC;
-  --paper-shade: #DCC89A;
-  --paper-line: #BFA878;
-  --sea: #14587A;
-  --sea-deep: #0E3F58;
-  --sea-bright: #2F7EA6;
-  --buoy: #C43522;
-  --buoy-top: #D9432F;
-  --buoy-dark: #8F2215;
-  --ok-bg: #7BBF6A;
-  --ok-deep: #355E3B;
-  --warn-bg: #E6B84C;
-  --muted-bg: #3D4F49;
+  /* Old fishing boat palette */
+  --ink: #221C2B;
+  --wood-dark: #4A3438;   /* tarred wood: panels */
+  --wood-mid: #654B47;
+  --wood-light: #8A6A55;  /* driftwood: highlights */
+  --paper-hi: #F4EDD6;
+  --paper: #EAE0C2;
+  --paper-shade: #D9CDA8; /* sailcloth: buttons */
+  --paper-line: #B3A47F;
+  --sea-deep: #0E3F58;    /* behind the canvas only */
+  --brass: #D9A03F;       /* money, values, selected */
+  --brass-dim: #9C712B;
+  --brass-dark: #6B5136;
+  --buoy: #A83A2C;        /* cast and danger only */
+  --buoy-top: #C04C3A;
+  --buoy-dark: #772318;
+  --ok-bg: #7A9A4E;       /* kelp */
+  --ok-deep: #425A2C;
+  --warn-bg: var(--brass);
+  --muted-bg: var(--wood-mid);
 
   --font-px: "Jersey 10", "Courier New", monospace;
   --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
@@ -105,7 +108,7 @@ input:focus-visible,
 }
 
 .scrim {
-  background: rgba(14, 30, 40, 0.56);
+  background: rgba(34, 28, 43, 0.6);
 }
 
 .buoy-btn,
@@ -124,7 +127,7 @@ input:focus-visible,
 
 .buoy-btn {
   background: var(--buoy);
-  color: #FFFFFF;
+  color: var(--paper-hi);
   padding: 10px 24px;
   font-size: 22px;
   line-height: 1.1;
@@ -132,7 +135,7 @@ input:focus-visible,
 }
 
 .buoy-btn:hover:not(:disabled) {
-  background: #B32E1C;
+  background: #96321F;
 }
 
 .buoy-btn:active:not(:disabled) {
@@ -180,7 +183,7 @@ input:focus-visible,
 .wood-btn:disabled,
 .paper-btn:disabled,
 .sq-btn:disabled {
-  background: #6B6258;
+  background: #6E5F5E;
   color: #E2DACB;
   cursor: not-allowed;
   box-shadow: 0 2px 0 var(--ink);
@@ -212,7 +215,7 @@ input:focus-visible,
 }
 
 .sq-btn:hover:not(:disabled) {
-  background: #FFF6DC;
+  background: var(--paper-hi);
 }
 
 .sq-btn:active:not(:disabled) {
@@ -234,8 +237,8 @@ input:focus-visible,
   width: 28px;
   height: 28px;
   padding: 3px;
-  background: var(--sea);
-  color: var(--paper);
+  background: var(--wood-light);
+  color: var(--paper-hi);
   border-width: 2px;
   box-shadow: 0 2px 0 var(--ink);
 }
@@ -246,7 +249,8 @@ input:focus-visible,
 }
 
 .sq-btn.action-mini:hover:not(:disabled) {
-  background: var(--sea-bright);
+  background: var(--paper-shade);
+  color: var(--ink);
 }
 
 .sq-btn.action-mini:active:not(:disabled) {
@@ -401,14 +405,14 @@ input:focus-visible,
 }
 
 .cast-limit-btn:hover:not(.active) {
-  background: #FFF6DC;
+  background: var(--paper-hi);
 }
 
 .cast-limit-btn.active {
-  background: var(--sea);
-  color: var(--paper);
+  background: var(--brass);
+  color: var(--ink);
   transform: translateY(var(--u));
-  box-shadow: inset 0 var(--u) 0 var(--ink), inset var(--u) 0 0 rgba(42, 26, 20, 0.35);
+  box-shadow: inset 0 var(--u) 0 var(--ink), inset var(--u) 0 0 rgba(34, 28, 43, 0.35);
 }
 
 .cast-limit-btn.active::after {
@@ -419,7 +423,7 @@ input:focus-visible,
   right: 6px;
   bottom: 4px;
   height: 2px;
-  background: var(--paper);
+  background: var(--ink);
 }
 
 .title-keys-row {
@@ -525,7 +529,7 @@ input:focus-visible,
   padding: 8px 16px;
   background: var(--wood-dark);
   border-bottom: var(--u) solid var(--ink);
-  box-shadow: inset 0 -4px 0 var(--wood-mid);
+  box-shadow: inset 0 2px 0 var(--wood-light), inset 0 -4px 0 var(--wood-mid);
 }
 
 .hud-left, .hud-center, .hud-right {
@@ -575,7 +579,8 @@ input:focus-visible,
   height: 36px;
   min-width: 196px;
   padding: 0 12px;
-  background: var(--sea-deep);
+  background: var(--ink);
+  box-shadow: 0 2px 0 var(--wood-light);
   border: 2px solid var(--ink);
   display: flex;
   align-items: center;
@@ -596,11 +601,15 @@ input:focus-visible,
 }
 
 .quota-fill.carry {
-  background: #2C6E63;
+  background: var(--brass-dark);
 }
 
 .quota-fill.earned {
-  background: var(--sea-bright);
+  background: var(--brass-dim);
+}
+
+.enamel-bar.met .quota-fill {
+  background: var(--ok-deep);
 }
 
 .pill-text {
@@ -631,7 +640,8 @@ input:focus-visible,
   align-items: center;
   gap: 6px;
   padding: 2px 8px;
-  background: var(--sea-deep);
+  background: var(--ink);
+  box-shadow: 0 2px 0 var(--wood-light);
   border: 2px solid var(--ink);
   height: 36px;
 }
@@ -685,7 +695,7 @@ input:focus-visible,
 .cast-pip {
   width: 8px;
   height: 8px;
-  background: #23323B;
+  background: var(--wood-mid);
   border: 1px solid var(--ink);
 }
 
@@ -839,7 +849,8 @@ input:focus-visible,
   appearance: none;
   width: 100%;
   height: 16px;
-  background: var(--sea-deep);
+  background: var(--ink);
+  box-shadow: 0 2px 0 var(--wood-light);
   border: 2px solid var(--ink);
   cursor: pointer;
 }
@@ -892,14 +903,15 @@ input:focus-visible,
 }
 
 .lure-btn.active {
-  background: var(--sea);
-  color: var(--paper);
+  background: var(--brass);
+  color: var(--ink);
   transform: translateY(2px);
   box-shadow: inset 0 2px 0 var(--ink);
 }
 
 .lure-btn.hinted:not(.active) {
-  background: var(--warn-bg);
+  background: var(--paper-hi);
+  box-shadow: inset 0 0 0 3px var(--brass), 0 2px 0 var(--ink);
   color: var(--ink);
 }
 
@@ -917,7 +929,7 @@ input:focus-visible,
 .cast-btn.charging {
   background: var(--warn-bg);
   color: var(--ink);
-  box-shadow: inset 0 var(--u) 0 #FFF3C4, 0 var(--u) 0 var(--ink);
+  box-shadow: inset 0 var(--u) 0 #F0C875, 0 var(--u) 0 var(--ink);
 }
 
 #cast-btn-main {
@@ -925,9 +937,9 @@ input:focus-visible,
 }
 
 #cast-btn-sub {
-  font-size: 11px;
-  font-family: var(--font-body);
-  font-weight: 700;
+  font-size: 16px;
+  font-family: var(--font-px);
+  font-weight: 400;
 }
 
 .fight-info {
@@ -982,7 +994,7 @@ input:focus-visible,
 
 .drag-pip.danger.active {
   background: var(--buoy);
-  color: #FFFFFF;
+  color: var(--paper-hi);
 }
 
 .state-pill {
@@ -991,7 +1003,7 @@ input:focus-visible,
   font-size: 18px;
   letter-spacing: 0.5px;
   padding: 4px 12px;
-  background: var(--sea);
+  background: var(--ink);
   color: var(--paper);
   border: 2px solid var(--ink);
   min-width: 96px;
@@ -1000,7 +1012,7 @@ input:focus-visible,
 
 .state-pill.surge {
   background: var(--buoy);
-  color: #FFFFFF;
+  color: var(--paper-hi);
 }
 
 .state-pill.tired {
@@ -1078,8 +1090,8 @@ input:focus-visible,
   font-weight: 700;
   font-size: 15px;
   padding: 4px 10px;
-  background: var(--sea);
-  color: var(--paper);
+  background: var(--brass);
+  color: var(--ink);
   border: 2px solid var(--ink);
 }
 
@@ -1143,8 +1155,8 @@ input:focus-visible,
 }
 
 .mini-badge.new {
-  background: var(--sea);
-  color: var(--paper);
+  background: var(--ok-bg);
+  color: var(--ink);
 }
 
 .catch-stage {
@@ -1220,7 +1232,7 @@ input:focus-visible,
   justify-content: center;
   gap: 2px;
   padding: 8px 12px;
-  background: var(--sea);
+  background: var(--ink);
   color: var(--paper);
   border: 2px solid var(--ink);
   margin-bottom: 14px;
@@ -1252,7 +1264,7 @@ input:focus-visible,
   font-family: var(--font-px);
   font-weight: 400;
   font-size: 24px;
-  color: #FFFFFF;
+  color: var(--brass);
 }
 
 .summary-rows {
@@ -1391,7 +1403,7 @@ input:focus-visible,
 }
 
 .lid-tab:hover:not(.active) {
-  background: #FFF6DC;
+  background: var(--paper-hi);
 }
 
 .lid-tab.active {
@@ -1425,7 +1437,7 @@ input:focus-visible,
 
 .side-arrow.left { left: -44px; }
 .side-arrow.right { right: -44px; }
-.side-arrow:hover { background: #FFF6DC; }
+.side-arrow:hover { background: var(--paper-hi); }
 .side-arrow:active { transform: translateY(calc(-50% + var(--u))); box-shadow: none; }
 
 .main-tray {
@@ -1488,12 +1500,12 @@ input:focus-visible,
 }
 
 .comp-cell.clickable {
-  background: #FFF6DC;
+  background: var(--paper-hi);
   cursor: pointer;
 }
 
 .comp-cell.clickable:hover {
-  background: #FFFFFF;
+  background: #FBF6E6;
 }
 
 .comp-cell.equipped {
@@ -1502,7 +1514,7 @@ input:focus-visible,
 }
 
 .comp-cell.locked {
-  background: #D4C39D;
+  background: #C6B994;
   color: var(--wood-dark);
 }
 
@@ -1540,8 +1552,8 @@ input:focus-visible,
   align-items: center;
   gap: 6px;
   padding: 4px 12px;
-  background: var(--buoy);
-  color: #FFFFFF;
+  background: var(--brass);
+  color: var(--ink);
   border: 2px solid var(--ink);
   box-shadow: 0 2px 0 var(--ink);
   font-family: var(--font-px);
@@ -1557,7 +1569,7 @@ input:focus-visible,
 
 .price-pill-btn.cant-afford,
 .price-pill-btn:disabled {
-  background: #6B6258;
+  background: #6E5F5E;
   color: #F2ECE0;
   cursor: not-allowed;
   box-shadow: none;
@@ -1569,7 +1581,7 @@ input:focus-visible,
   font-weight: 400;
   font-size: 17px;
   padding: 2px 10px;
-  background: var(--sea);
+  background: var(--wood-dark);
   color: var(--paper);
   border: 2px solid var(--ink);
 }
@@ -1645,7 +1657,7 @@ input:focus-visible,
 
 .odds-fill {
   height: 100%;
-  background: var(--sea);
+  background: var(--wood-light);
 }
 
 .odds-val {
@@ -1720,8 +1732,8 @@ input:focus-visible,
   align-items: center;
   gap: 6px;
   padding: 2px 8px;
-  background: var(--sea);
-  color: var(--paper);
+  background: var(--brass);
+  color: var(--ink);
   border: 2px solid var(--ink);
   font-family: var(--font-px);
   font-size: 18px;
@@ -1749,8 +1761,8 @@ input:focus-visible,
 }
 
 .tier-filter-btn.active {
-  background: var(--sea);
-  color: var(--paper);
+  background: var(--brass);
+  color: var(--ink);
 }
 
 .idx-note {
@@ -1775,7 +1787,7 @@ input:focus-visible,
 
 .idx-prize-badge.claimed {
   background: var(--ok-deep);
-  color: #FFFFFF;
+  color: var(--paper-hi);
 }
 
 .boss-hud-btn {
@@ -1786,7 +1798,7 @@ input:focus-visible,
   height: 36px;
   padding: 0 12px;
   background: var(--buoy);
-  color: #FFFFFF;
+  color: var(--paper-hi);
   border: 2px solid var(--ink);
   box-shadow: 0 2px 0 var(--ink);
   cursor: pointer;
@@ -1864,7 +1876,7 @@ input:focus-visible,
   font-weight: 400;
   font-size: 16px;
   padding: 1px 8px;
-  background: var(--sea);
+  background: var(--wood-mid);
   color: var(--paper);
   border: 2px solid var(--ink);
 }
@@ -1876,7 +1888,7 @@ input:focus-visible,
 
 .boss-phase-pill.p3 {
   background: var(--buoy);
-  color: #FFFFFF;
+  color: var(--paper-hi);
 }
 
 .boss-hp-text {
@@ -1928,8 +1940,8 @@ input:focus-visible,
 }
 
 .hp-heart.lost {
-  background: #473934;
-  border-color: #7D6A62;
+  background: var(--wood-dark);
+  border-color: var(--wood-light);
 }
 
 .hp-num {

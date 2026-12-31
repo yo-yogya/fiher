@@ -1,22 +1,21 @@
 :root {
   --u: 4px;
-  /* Old fishing boat palette */
   --ink: #221C2B;
-  --wood-dark: #4A3438;   /* tarred wood: panels */
+  --wood-dark: #4A3438;
   --wood-mid: #654B47;
-  --wood-light: #8A6A55;  /* driftwood: highlights */
+  --wood-light: #8A6A55;
   --paper-hi: #F4EDD6;
   --paper: #EAE0C2;
-  --paper-shade: #D9CDA8; /* sailcloth: buttons */
+  --paper-shade: #D9CDA8;
   --paper-line: #B3A47F;
-  --sea-deep: #0E3F58;    /* behind the canvas only */
-  --brass: #D9A03F;       /* money, values, selected */
+  --sea-deep: #0E3F58;
+  --brass: #D9A03F;
   --brass-dim: #9C712B;
   --brass-dark: #6B5136;
-  --buoy: #A83A2C;        /* cast and danger only */
+  --buoy: #A83A2C;
   --buoy-top: #C04C3A;
   --buoy-dark: #772318;
-  --ok-bg: #7A9A4E;       /* kelp */
+  --ok-bg: #7A9A4E;
   --ok-deep: #425A2C;
   --warn-bg: var(--brass);
   --muted-bg: var(--wood-mid);

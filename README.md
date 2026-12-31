@@ -2,6 +2,24 @@
 
 Tide and Quota is a pixel art fishing game that runs directly in a web browser. You play as a fisherman in a small wooden boat trying to meet a daily credit quota before you run out of casts. Every cast asks you to match the wind and depth and current before you reel in the fish and keep the line from snapping. Credits you earn pay for better gear that unlocks deeper water and stronger fish. When every upgrade reaches max level a giant Octo Kraken boss fight opens up.
 
+## Screenshots
+
+Title screen with a saved run and discovered fish silhouettes:
+
+![Tide and Quota title screen](screenshots/title.png)
+
+Fishing setup with wind arrow and sonar depth box and lure selection:
+
+![Tide and Quota fishing gameplay](screenshots/gameplay.png)
+
+Fish Index showing discovered species and first catch prizes:
+
+![Tide and Quota Fish Index](screenshots/fish-index.png)
+
+Octo Kraken boss battle unlocked after maxing every upgrade:
+
+![Tide and Quota Octo Kraken boss battle](screenshots/boss-battle.png)
+
 ## How to run the game
 
 You can open index.html directly in a modern browser. You can also serve the folder locally with Python so fonts and images load smoothly.
@@ -167,3 +185,16 @@ src/engine.js runs the main game loop and physics and fishing states and canvas 
 src/boss.js extends the engine with the Octo Kraken encounter and animations.
 src/ui.js connects buttons and menus and keyboard shortcuts and live updates to the engine.
 assets contains the boat sprites and bobber and fish sheets and underwater shadows and boss animation strips.
+screenshots contains the gameplay and Fish Index and boss battle screenshots shown in this README.
+
+## AI usage
+
+This project used AI assistance for the following parts.
+
+Boss fight coding: AI helped write and tune the Octo Kraken boss encounter including movement phases and projectile patterns and water gun combat and win and drowning animations.
+
+UI designing: AI helped design and update the interface layout and color palette and pixel fonts and responsive screen sizing and contrast checks.
+
+Commit helping: AI helped inspect outgoing diffs and organize git commits and write commit messages and update this README.
+
+The project owner provided the game ideas and feature direction and art assets and testing feedback.

@@ -1,200 +1,172 @@
 # Tide and Quota
 
-Tide and Quota is a pixel art fishing game that runs directly in a web browser. You play as a fisherman in a small wooden boat trying to meet a daily credit quota before you run out of casts. Every cast asks you to match the wind and depth and current before you reel in the fish and keep the line from snapping. Credits you earn pay for better gear that unlocks deeper water and stronger fish. When every upgrade reaches max level a giant Octo Kraken boss fight opens up.
+I made Tide and Quota as a pixel art fishing game that runs right in the browser. You play from a small wooden boat and try to hit a credit quota each day before your casts run out. Every cast makes you line up wind, depth, and lure action before you fight the fish and keep tension from snapping your line. Once you max out all upgrades you unlock an Octo Kraken boss fight with a water gun.
+
+Play it here: https://fiher.vercel.app
 
 ## Screenshots
 
-Title screen with a saved run and discovered fish silhouettes:
+Title screen with a saved run and the fish silhouette row.
 
 ![Tide and Quota title screen](screenshots/title.png)
 
-Fishing setup with wind arrow and sonar depth box and lure selection:
+Fishing setup with wind arrow, aiming arc, target ring, sonar depth box, and lure picker.
 
 ![Tide and Quota fishing gameplay](screenshots/gameplay.png)
 
-Fish Index showing discovered species and first catch prizes:
+Fish Index tracking caught species, best weights, and first catch prizes.
 
 ![Tide and Quota Fish Index](screenshots/fish-index.png)
 
-Octo Kraken boss battle unlocked after maxing every upgrade:
+Octo Kraken boss battle after maxing every upgrade.(Its an inspiration from roblox fishing quest)
 
 ![Tide and Quota Octo Kraken boss battle](screenshots/boss-battle.png)
 
-## How to run the game
+## Running it
 
-You can open index.html directly in a modern browser. You can also serve the folder locally with Python so fonts and images load smoothly.
+The easiest way is just opening https://fiher.vercel.app in your browser.
 
-Run this command from the project folder.
+If you want to run it locally instead you do not need any build step or installs. Just serve the folder with Python so fonts and sprites load cleanly.
 
+```bash
 python -m http.server 8123 --bind 127.0.0.1
+```
 
-Then open http://localhost:8123 in your browser.
-
-No build step or package install is needed. The game uses plain HTML and CSS and JavaScript with Canvas 2D rendering and Web Audio sound effects.
+Then open http://localhost:8123. Opening `index.html` directly works too.
 
 ## Controls
 
-During setup before casting:
-A and D or Left and Right arrows aim where your line lands.
-W and S or Up and Down arrows set your hook depth.
-You can also drag directly on the water with the mouse to aim and set depth.
-The scroll wheel changes hook depth during setup.
-1 picks Slow Jig lure for calm current.
-2 picks Steady Drift lure for moderate current.
-3 picks Fast Twitch lure for rapid current.
-Hold Space or hold the Cast button to charge cast power and release inside the gold zone.
+| Phase | Keys | What it does |
+| --- | --- | --- |
+| Setup | `A` / `D` or arrows | Aim left or right |
+| Setup | `W` / `S` or arrows or scroll | Change hook depth |
+| Setup | Drag on water | Aim and set depth with mouse |
+| Setup | `1` / `2` / `3` | Pick Slow Jig, Steady Drift, or Fast Twitch |
+| Setup | Hold `Space` or Cast button | Charge cast power and let go in the gold zone |
+| Bite | Tap `Space` or click | Set the hook when the red `!` pops up |
+| Reel fight | Hold `Space` or mouse | Lift the reel bar over the fish |
+| Reel fight | `Q` / `E`, `A` / `D`, or scroll | Lower or raise drag (`1` to `5`) |
+| Boss fight | `A` / `D` or arrows | Move the boat to dodge (`W` / `S` are off) |
+| Boss fight | Hold `Space` or mouse | Shoot the water gun |
+| General | `Esc` | Pause, close open panel, or cancel |
 
-When a fish bites:
-Tap Space or click when the red exclamation box pops up above the water.
-
-During the reel fight:
-Hold Space or hold the mouse button to lift the reel bar over the fish.
-Q lowers drag and E raises drag between levels 1 and 5.
-A and D or the scroll wheel can also adjust drag during a fight.
-
-During the Octo Kraken boss fight:
-A and D or Left and Right arrows move your boat left and right to dodge.
-W and S are disabled during the boss fight.
-Hold Space or hold the mouse button to fire your water gun.
-
-General controls:
-Escape pauses the game or closes the open menu or cancels a confirmation prompt.
-The top bar buttons let you open the Tackle Box and Fish Index and toggle audio and view the Field Guide and pause.
-
-On your very first cast a short guide strip at the top left walks through each control one step at a time. You can open the full Field Guide anytime with the question mark button.
+On your very first cast a small strip walks you through the steps. You can also hit the `?` button anytime for the full Field Guide.
 
 ## How fishing works
 
-Each cast rolls a new wind speed and direction and a new water current and a hidden target spot and depth.
+Each cast rolls new wind, current, target spot, and depth.
 
-Aim and wind:
-A yellow target ring appears on the water surface. The wind arrow above your red aiming arc pushes your cast left or right. Aim into the wind so your bobber drops inside the yellow ring.
+- Aim into the wind so the red arc lands inside the yellow ring on the surface.
+- Put your hook inside the red sonar depth box. Better sonar makes this box narrower.
+- Match your lure to the current shown at the top. Slow Jig for Calm, Steady Drift for Moderate, and Fast Twitch for Rapid.
+- Hold `Space` to fill the power bar above the boat and release in the gold zone.
 
-Depth:
-A red sonar box marks the approximate depth range of the fish. Move your bobber into that box. Upgrading your sonar shrinks this box so depth matching gets sharper.
+All four add up to your alignment score. Higher alignment gets faster bites, better payouts, and stronger odds for higher value fish in your tier.
 
-Lure action:
-The conditions bar shows whether the current is Calm or Moderate or Rapid. Match Slow to Calm and Drift to Moderate and Twitch to Rapid for full alignment.
+When a fish bites a red `!` pops up above the water with a shrinking timer bar. Hook it in time and the bobber jumps up to the surface while a side panel opens with three bars: Reel, Catch, and Tension. Keep the fish inside your Reel bar to fill Catch. Watch Tension near the red tick at the top. Drop drag with `Q` during red surges so the line does not snap and raise drag with `E` when the fish calms down.
 
-Cast power:
-Holding Space fills the cast power bar above the boat. Releasing inside the gold zone gives the highest power score and keeps your cast accurate.
+## Daily quota and casts
 
-Alignment score:
-Your final cast alignment blends aim and depth and lure and cast power. Better alignment brings faster bites and raises your cash payout and helps roll higher fish inside your unlocked tiers.
+Each day gives you a target quota and a fixed number of casts. Extra credits past the quota carry over to the next day. Your wallet is separate so spending credits on gear does not hurt your quota progress.
 
-Bite and reeling:
-While waiting for a bite your bobber sits at the end of the line underwater. A fish shadow swims up to it. When it bites a red exclamation marker rises above the water with a shrinking timer bar. Set the hook before the timer runs out.
+If you finish a day short of the quota the run ends and lets you retry, check the Fish Index, or go back to the title screen.
 
-Once hooked the bobber moves up to the waterline and connects down to the fish. On the right side a wooden fight panel tracks three bars. The Reel bar shows where the fish is and the moving bar you control with Space. The Catch bar fills while the fish stays inside your bar. The Tension bar climbs when the fish pulls hard and shows a red danger line near the top.
+| Day | Quota | Default casts |
+| --- | --- | --- |
+| 1 | 110 cr | 8 |
+| 2 | 210 cr | 8 |
+| 3 | 380 cr | 9 |
+| 4 | 640 cr | 9 |
+| 5 | 1,020 cr | 10 |
+| 6 | 1,560 cr | 10 |
+| 7 | 2,250 cr | 10 |
 
-Fish cycle between cruising and surging and tired states. Lower your drag with Q during red surges so tension drops and the line does not snap. Raise drag with E when the fish is cruising or tired to pull it in faster. Filling the Catch bar lands the fish.
-
-## Day quota and casts per day
-
-Every day has a target credit quota and a fixed number of casts. Day 1 starts at 110 credits across 8 casts. Later days raise the quota steadily.
-
-Any credits earned beyond today's quota carry forward to count toward the next day's quota. Your wallet keeps your spendable credits separately so buying upgrades does not reduce your quota progress.
-
-If you finish a day short of the quota the run ends and shows your shortfall and options to retry or open the Fish Index or return to the title screen.
-
-You can pick 5 or 8 or 10 or 12 or 15 casts per day. Choosing a different number scales each day's quota to match. On the title screen with an existing save that setting sits inside the New voyage confirmation step because it applies to a new voyage. Inside the Pause menu it updates the current day immediately.
+After Day 7 the quota grows by `1.36x` each day (rounded to the nearest 10). You can switch casts per day between `5`, `8`, `10`, `12`, and `15` and quotas scale with it. On the title screen when you already have a save that option sits inside the New voyage confirmation because it applies to a new run. In Pause it updates your current day right away.
 
 ## Upgrades
 
-Open the Tackle Box from the top bar or between days to spend credits across four gear paths.
+Open the Tackle Box from the top bar or between days. Bait, Rods, and Overview show live catch odds for your current tier. Hover an unowned rod or bait to see how odds shift.
 
-Fishing rods unlock higher fish tiers and deeper water and longer casts and stronger line:
-Level 1 Pine Cane Rod is free and unlocks Tier 1 up to 16m.
-Level 2 Bamboo Caster costs 95 credits and unlocks Tier 2 up to 20m.
-Level 3 Fiberglass Rig costs 240 credits and unlocks Tier 3 up to 24m.
-Level 4 Carbon Deep-Sea costs 540 credits and unlocks Tier 4 up to 27m.
-Level 5 Abyssal Sovereign costs 1050 credits and unlocks Tier 5 up to 30m.
+### Rods (max tier and depth)
 
-Bait shifts catch odds toward higher value fish inside your current tier and speeds up bites:
-Level 1 Earthworm is free.
-Level 2 Salted Shrimp costs 60 credits.
-Level 3 Glow Grub costs 170 credits.
-Level 4 Silver Spinner costs 380 credits.
-Level 5 Golden Chum costs 760 credits.
+| Lv | Name | Cost | Max tier | Max depth |
+| --- | --- | --- | --- | --- |
+| 1 | Pine Cane Rod | Free | Tier 1 Common | 16m |
+| 2 | Bamboo Caster | 95 cr | Tier 2 Uncommon | 20m |
+| 3 | Fiberglass Rig | 240 cr | Tier 3 Rare | 24m |
+| 4 | Carbon Deep-Sea | 540 cr | Tier 4 Epic | 27m |
+| 5 | Abyssal Sovereign | 1,050 cr | Tier 5 Mythic | 30m |
 
-Sonar shrinks the depth uncertainty box and adds helpful cues:
-Level 1 Ripple Float is free with a wide depth echo.
-Level 2 Echo Ping costs 130 credits with a tighter echo and reveals the preferred lure.
-Level 3 Deep-Scan Sonar costs 340 credits with the sharpest lock and a wind drop marker.
+### Bait (better odds inside your tier and faster bites)
 
-Reels improve line cooling and drag speed and bar smoothness:
-Level 1 Wood Spool is free.
-Level 2 Brass Bearing costs 150 credits.
-Level 3 Hydro-Servo costs 390 credits.
+| Lv | Name | Cost | Bite speed |
+| --- | --- | --- | --- |
+| 1 | Earthworm | Free | 1.00x |
+| 2 | Salted Shrimp | 60 cr | 1.15x |
+| 3 | Glow Grub | 170 cr | 1.30x |
+| 4 | Silver Spinner | 380 cr | 1.48x |
+| 5 | Golden Chum | 760 cr | 1.65x |
 
-The Bait and Rods and Overview tabs show live catch rate bars for your current unlocked tier. Hovering an unowned bait or rod previews how the odds shift. Uncaught species stay hidden as silhouettes until you land them.
+### Sonar (tighter depth box and extra hints)
 
-## Fish tiers and index
+| Lv | Name | Cost | Depth band | Extra cue |
+| --- | --- | --- | --- | --- |
+| 1 | Ripple Float | Free | ~5.2m | Wide depth echo |
+| 2 | Echo Ping | 130 cr | ~3.0m | Shows preferred lure |
+| 3 | Deep-Scan Sonar | 340 cr | ~1.5m | Faint wind drop marker |
 
-There are 12 species across 5 tiers. Landing a new species for the first time opens the catch reveal card and pays a one time first catch bonus prize. Repeat catches show a short non blocking toast in the corner so you keep fishing right away.
+### Reels (line cooling, drag speed, and bar feel)
 
-Tier 1 Common:
-Mossy Sea Snail base 15 credits and first catch prize 25 credits.
-Sunset Scallop base 22 credits and first catch prize 35 credits.
-Harbor Minnow base 30 credits and first catch prize 45 credits.
+| Lv | Name | Cost | Cooling bonus | Drag gain |
+| --- | --- | --- | --- | --- |
+| 1 | Wood Spool | Free | 1.00x | 1.00x |
+| 2 | Brass Bearing | 150 cr | 1.25x | 1.15x |
+| 3 | Hydro-Servo | 390 cr | 1.55x | 1.32x |
 
-Tier 2 Uncommon:
-Gilded Perch base 52 credits and first catch prize 70 credits.
-Speckled Kelp Bass base 74 credits and first catch prize 95 credits.
+## Fish Index
 
-Tier 3 Rare:
-Storm Steelhead base 115 credits and first catch prize 145 credits.
-Prism Brook Trout base 158 credits and first catch prize 190 credits.
+There are 12 species across 5 tiers. Catching a new fish opens a reveal card and gives a one time bonus (`3,565 cr` total across all 12). Repeat catches only show a quick corner toast so you can keep casting. Uncaught fish stay silhouettes until you land them. Best catches are ranked by weight.
 
-Tier 4 Epic:
-Crimson King Crab base 235 credits and first catch prize 290 credits.
-Ember Sunfish base 325 credits and first catch prize 390 credits.
+| Tier | Fish | Base | First catch | Weight | Depth | Lure |
+| --- | --- | --- | --- | --- | --- | --- |
+| T1 | Mossy Sea Snail | 15 cr | 25 cr | 0.3-1.1 kg | 7-15m | Slow Jig |
+| T1 | Sunset Scallop | 22 cr | 35 cr | 0.4-1.4 kg | 4-10m | Slow Jig |
+| T1 | Harbor Minnow | 30 cr | 45 cr | 0.5-1.8 kg | 2-8m | Steady Drift |
+| T2 | Gilded Perch | 52 cr | 70 cr | 1.1-3.4 kg | 4-11m | Steady Drift |
+| T2 | Speckled Kelp Bass | 74 cr | 95 cr | 2.0-5.5 kg | 9-18m | Fast Twitch |
+| T3 | Storm Steelhead | 115 cr | 145 cr | 3.2-8.6 kg | 10-19m | Fast Twitch |
+| T3 | Prism Brook Trout | 158 cr | 190 cr | 3.8-9.8 kg | 6-15m | Steady Drift |
+| T4 | Crimson King Crab | 235 cr | 290 cr | 5.0-12.5 kg | 16-25m | Slow Jig |
+| T4 | Ember Sunfish | 325 cr | 390 cr | 7.0-16.0 kg | 15-26m | Fast Twitch |
+| T5 | Void Lanternfish | 470 cr | 560 cr | 9.0-20.0 kg | 21-30m | Slow Jig |
+| T5 | Aurora Sovereign | 640 cr | 740 cr | 12.0-26.0 kg | 17-28m | Steady Drift |
+| T5 | Solara Crownfish | 880 cr | 980 cr | 15.0-32.0 kg | 22-30m | Fast Twitch |
 
-Tier 5 Mythic:
-Void Lanternfish base 470 credits and first catch prize 560 credits.
-Aurora Sovereign base 640 credits and first catch prize 740 credits.
-Solara Crownfish base 880 credits and first catch prize 980 credits.
+## Octo Kraken boss fight
 
-The Fish Index tracks discovered species and catch counts and best weights and claimed first catch prizes totaling 3565 credits. You can filter the index by tier. The title screen also displays all 12 species as a compact silhouette row where hovering or focusing a sprite updates the caption.
+Once you max Rod 5, Bait 5, Sonar 3, and Reel 3 a Boss button shows up.
 
-Best Catch Today and your all time best catch are ranked by weight.
+Your fisherman swaps to a water gun and the sky turns dark. You lose `W` and `S` and only move left and right with `A` and `D` while dodging falling splash shots marked with rings on the water. The Kraken has 50 HP and your boat has 5 HP. It speeds up and changes patterns at 33 HP (Riptide Fury) and 16 HP (Abyssal Wrath), and sometimes clears projectiles to leap across the water for a slam.
 
-## Octo Kraken boss battle
+Beating it pays 2,500 cr straight to your wallet (it does not count toward daily quota) and saves your best clear time. Losing plays a drowning animation where the boat tips vertically and sinks before letting you rematch or go back to fishing.
 
-The boss button unlocks once all four gear paths are maxed out at Rod 5 and Bait 5 and Sonar 3 and Reel 3.
+## Saves
 
-When the fight begins your boat swaps to a water gun sprite and the sky turns dark. You lose vertical W and S control and only dodge left and right with A and D while firing with Space or mouse clicks.
-
-The boss has 50 health and your boat has 5 health. The fight moves through 3 phases with faster side switching and tougher splash patterns. The Kraken spends most of its time in the water moving between the right and left sides and firing falling projectiles with landing rings on the surface. Occasionally it clears all active projectiles and performs a telegraphed leap slam from one side to the other marked with a SLAM landing zone.
-
-Winning plays a defeat burst and awards 2500 credits to your wallet and records your best clear time. Boss prize credits go to your wallet only and do not inflate your daily quota. Losing triggers a boat drowning animation before showing the result screen with rematch and return options.
-
-## Saving progress
-
-Progress saves automatically in browser localStorage under the key tide_quota_save_v1. It stores your mute setting and best day and best catch and Fish Index log and casts per day and boss defeat record and active run state.
-
-When a saved run exists the title screen puts Continue day N first and shows a short summary of your wallet and casts left and rod level. Starting a new voyage from either the title screen or the Pause menu asks for confirmation before replacing your save.
+Progress saves automatically in `localStorage` under `tide_quota_save_v1`. It keeps your mute toggle, best day, best catch, Fish Index, casts per day, boss clear time, and current run. If a save exists the title screen puts `Continue day N` first and asks before overwriting it on a new voyage.
 
 ## Project structure
 
-index.html holds the page markup and flat pixel SVG icons and game overlays.
-style.css holds the dock wood and ledger paper theme and responsive layout rules.
-src/data.js defines all fish species and upgrade ladders and quota scaling and odds math.
-src/audio.js synthesizes sound effects with the Web Audio API.
-src/engine.js runs the main game loop and physics and fishing states and canvas drawing.
-src/boss.js extends the engine with the Octo Kraken encounter and animations.
-src/ui.js connects buttons and menus and keyboard shortcuts and live updates to the engine.
-assets contains the boat sprites and bobber and fish sheets and underwater shadows and boss animation strips.
-screenshots contains the gameplay and Fish Index and boss battle screenshots shown in this README.
+- `index.html` holds the layout, overlays, and flat pixel SVG icons.
+- `style.css` holds the old fishing boat palette and responsive UI styling.
+- `src/data.js` has all fish, upgrades, quota scaling, and catch odds math.
+- `src/audio.js` makes the sound effects with Web Audio.
+- `src/engine.js` runs the loop, physics, fishing flow, and canvas drawing.
+- `src/boss.js` handles the Octo Kraken fight, phases, shots, and animations.
+- `src/ui.js` wires buttons, tabs, modals, and keyboard shortcuts.
+- `assets/` holds the sprites for the boat, bobber, fish, shadows, and boss.
+- `screenshots/` holds the images shown in this README.
+- `tools/` has separate standalone Python fishing automation scripts.
 
 ## AI usage
 
-This project used AI assistance for the following parts.
-
-Boss fight coding: AI helped write and tune the Octo Kraken boss encounter including movement phases and projectile patterns and water gun combat and win and drowning animations.
-
-UI designing: AI helped design and update the interface layout and color palette and pixel fonts and responsive screen sizing and contrast checks.
-
-Commit helping: AI helped inspect outgoing diffs and organize git commits and write commit messages and update this README.
-
-The project owner provided the game ideas and feature direction and art assets and testing feedback.
+I used an AI coding assistant (Antigravity) while building this game. It helped write and update the HTML, CSS, and JavaScript code (`index.html`, `style.css`, `src/data.js`, `src/audio.js`, `src/engine.js`, `src/boss.js`, `src/ui.js`), including the fishing mechanics, daily quota, upgrades, Fish Index, Web Audio SFX, and the Octo Kraken boss fight. It also helped with earlier UI changes, bug fixes, comment and unused sprite cleanup, browser testing, taking these README screenshots, git commits, and giving pointers for structuring this README. I came up with the game ideas and direction, supplied the art assets and reference images, tested and gave feedback on changes, and uploaded a replacement `style.css` that the assistant previewed, applied, and cleaned of comments.
